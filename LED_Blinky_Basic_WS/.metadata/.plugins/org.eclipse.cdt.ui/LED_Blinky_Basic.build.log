@@ -1,0 +1,10 @@
+22:32:42 **** Incremental Build of configuration Debug for project LED_Blinky_Basic ****
+make -j8 all 
+arm-none-eabi-size  LED_Blinky_Basic.elf 
+   text	   data	    bss	    dec	    hex	filename
+   6788	     12	   1572	   8372	   20b4	LED_Blinky_Basic.elf
+Finished building: default.size.stdout
+ 
+
+22:32:43 Build Finished. 0 errors, 0 warnings. (took 515ms)
+
