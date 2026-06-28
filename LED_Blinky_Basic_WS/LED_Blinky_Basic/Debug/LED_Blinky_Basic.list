@@ -37,11 +37,11 @@ Idx Name          Size      VMA       LMA       File off  Algn
                   CONTENTS, READONLY, DEBUGGING, OCTETS
  16 .debug_macro  0001fcca  00000000  00000000  00008972  2**0
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 17 .debug_line   00006326  00000000  00000000  0002863c  2**0
+ 17 .debug_line   00006324  00000000  00000000  0002863c  2**0
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 18 .debug_str    000c209e  00000000  00000000  0002e962  2**0
+ 18 .debug_str    000c209e  00000000  00000000  0002e960  2**0
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 19 .comment      00000043  00000000  00000000  000f0a00  2**0
+ 19 .comment      00000043  00000000  00000000  000f09fe  2**0
                   CONTENTS, READONLY
  20 .debug_frame  00000f68  00000000  00000000  000f0a44  2**2
                   CONTENTS, READONLY, DEBUGGING, OCTETS
@@ -412,21 +412,21 @@ int main(void)
  800054a:	2b01      	cmp	r3, #1
  800054c:	d110      	bne.n	8000570 <main+0x40>
 	  {
-	  HAL_GPIO_WritePin(GPIOB, GPIO_PIN_1, GPIO_PIN_SET);
+		  HAL_GPIO_WritePin(GPIOB, GPIO_PIN_1, GPIO_PIN_SET);
  800054e:	2201      	movs	r2, #1
  8000550:	2102      	movs	r1, #2
  8000552:	4811      	ldr	r0, [pc, #68]	@ (8000598 <main+0x68>)
  8000554:	f000 fcbc 	bl	8000ed0 <HAL_GPIO_WritePin>
-	  HAL_Delay(250);
- 8000558:	20fa      	movs	r0, #250	@ 0xfa
+		  HAL_Delay(100);
+ 8000558:	2064      	movs	r0, #100	@ 0x64
  800055a:	f000 fa03 	bl	8000964 <HAL_Delay>
-	  HAL_GPIO_WritePin(GPIOB, GPIO_PIN_1, GPIO_PIN_RESET);
+		  HAL_GPIO_WritePin(GPIOB, GPIO_PIN_1, GPIO_PIN_RESET);
  800055e:	2200      	movs	r2, #0
  8000560:	2102      	movs	r1, #2
  8000562:	480d      	ldr	r0, [pc, #52]	@ (8000598 <main+0x68>)
  8000564:	f000 fcb4 	bl	8000ed0 <HAL_GPIO_WritePin>
-	  HAL_Delay(250);
- 8000568:	20fa      	movs	r0, #250	@ 0xfa
+		  HAL_Delay(100);
+ 8000568:	2064      	movs	r0, #100	@ 0x64
  800056a:	f000 f9fb 	bl	8000964 <HAL_Delay>
  800056e:	e7e7      	b.n	8000540 <main+0x10>
 	  }
@@ -702,8 +702,8 @@ static void MX_GPIO_Init(void)
   GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
  8000728:	2300      	movs	r3, #0
  800072a:	61bb      	str	r3, [r7, #24]
-  GPIO_InitStruct.Pull = GPIO_NOPULL;
- 800072c:	2300      	movs	r3, #0
+  GPIO_InitStruct.Pull = GPIO_PULLDOWN;
+ 800072c:	2302      	movs	r3, #2
  800072e:	61fb      	str	r3, [r7, #28]
   HAL_GPIO_Init(GPIOB, &GPIO_InitStruct);
  8000730:	f107 0314 	add.w	r3, r7, #20
