@@ -60,8 +60,8 @@ all: main-build
 main-build: LED_Blinky_Basic.elf secondary-outputs
 
 # Tool invocations
-LED_Blinky_Basic.elf LED_Blinky_Basic.map: $(OBJS) $(USER_OBJS) C:\Users\HP\Desktop\STM32_Projects\LED_Blinky_Basic\LED_Blinky_Basic\STM32F446RETX_FLASH.ld makefile objects.list $(OPTIONAL_TOOL_DEPS)
-	arm-none-eabi-gcc -o "LED_Blinky_Basic.elf" @"objects.list" $(USER_OBJS) $(LIBS) -mcpu=cortex-m4 -T"C:\Users\HP\Desktop\STM32_Projects\LED_Blinky_Basic\LED_Blinky_Basic\STM32F446RETX_FLASH.ld" --specs=nosys.specs -Wl,-Map="LED_Blinky_Basic.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+LED_Blinky_Basic.elf LED_Blinky_Basic.map: $(OBJS) $(USER_OBJS) C:\Users\HP\Desktop\GIT_STM32\STM32_HomeProjects_Chanukya\LED_Blinky_Basic_WS\LED_Blinky_Basic\STM32F446RETX_FLASH.ld makefile objects.list $(OPTIONAL_TOOL_DEPS)
+	arm-none-eabi-gcc -o "LED_Blinky_Basic.elf" @"objects.list" $(USER_OBJS) $(LIBS) -mcpu=cortex-m4 -T"C:\Users\HP\Desktop\GIT_STM32\STM32_HomeProjects_Chanukya\LED_Blinky_Basic_WS\LED_Blinky_Basic\STM32F446RETX_FLASH.ld" --specs=nosys.specs -Wl,-Map="LED_Blinky_Basic.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
 	@echo 'Finished building target: $@'
 	@echo ' '
 
