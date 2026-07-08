@@ -1,10 +1,18 @@
 #include<GPIO_Config.h>
+#include<HW_Reg_Data.h>
+
 
 void GPIO_Init(void)
 {
+    //Enable RCC for GPIOB
+    Enable_GPIO_Clock(RCC_GPIOB); 
+    
+    // Enable input and output for desired ones
     GPIO_OutputSet(PB0,LOW_SPEED,O_PUSH_PULL);
     GPIO_OutputSet(PB1,LOW_SPEED,O_PUSH_PULL);
     GPIO_InputSet(PB2,LOW_SPEED,PULL_DOWN);
+    
+    //Rest all GPIOB pins as default setting
     GPIO_DefaultSet(PB3);
     GPIO_DefaultSet(PB4);
     GPIO_DefaultSet(PB5);

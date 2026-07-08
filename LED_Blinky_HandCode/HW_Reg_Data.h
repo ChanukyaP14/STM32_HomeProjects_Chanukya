@@ -1,0 +1,3 @@
+/* --- HARDWARE MAPPING CONFIGURATION --- */
+#define GPIOB_BASE    0x40020400UL // Physical Base Address of GPIOB on STM32F446RE
+#define RCC_AHB1ENR   ((volatile uint32_t *)0x40023830UL) // Clock enable register address
