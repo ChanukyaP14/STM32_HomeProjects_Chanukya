@@ -34,8 +34,20 @@ void SysClck_Cfg(uint16_t M, uint16_t N, uint8_t P)
     RCC->CFGR &= ~(7UL << 13);
     RCC->CFGR |= (RCC_APB2_PPRE2 << 13); //PPRE2 for APB2 Prescaler
 
-    //Step 4: Flash memory latency - TBD
-    //Step 5: Turn On PLL switch - TBD
+    //Step 4: Flash memory latency
+    FLASH->ACR &= ~(15UL); 
+    FLASH->ACR |= 5UL; // 5 wait cycles
+    FLASH->ACR |= (1UL << 8); // PRFTEN - Prefetch enabled
+    FLASH->ACR |= (1UL << 9); // ICEN - Instruction cache enabled
+    FLASH->ACR |= (1UL << 10); // DCEN - Data cache enabled
+    
+    //Step 5: Turn On PLL switch
+    RCC->CR |= (1UL << 24); // Enable PLL
+    while (!((RCC->CR & (1UL << 25)) >> 25)) {}; //Polling until PLL enable acknowledgement is received
+
+    RCC->CFGR &= ~(3UL);
+    RCC->CFGR |= 2UL;  // Select PLL as System Clock (SW = 10)
+    while (((RCC->CFGR & (3UL << 2)) >> 2) != 2UL) {}; // Polling until acknowledgement is received
 }
 
 void RCC_Init (void)
