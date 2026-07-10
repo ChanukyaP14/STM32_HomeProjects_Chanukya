@@ -148,5 +148,5 @@ enum RCC_GPIO_Which
 
 void Enable_GPIO_Clock(RCC_GPIO_Which GPIO_Which)
 {
-    *RCC_AHB1ENR |= (1UL << GPIO_Which); //No need for clearing as we are only enabling 
+    RCC->AHB1ENR |= (1UL << GPIO_Which); //No need for clearing as we are only enabling 
 }
