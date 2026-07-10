@@ -3,3 +3,5 @@
 #define RCC_AHB1ENR   ((volatile uint32_t *)0x40023830UL) // Clock enable register address
 /* Physical Base Address of RCC on STM32F446 */
 #define RCC_BASE      0x40023800UL 
+/* Physical Base Address of Flash Memory Interface */
+#define FLASH_R_BASE  0x40023C00UL 

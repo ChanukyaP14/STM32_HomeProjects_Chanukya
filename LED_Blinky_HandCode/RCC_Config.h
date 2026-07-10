@@ -24,4 +24,17 @@ typedef struct
 #define RCC           ((RCC_TypeDef *) RCC_BASE)
 
 void SysClck_Cfg(uint16_t M, uint16_t N, uint8_t P);
-void RCC_Init(void)
+void RCC_Init(void);
+
+typedef struct
+{
+    volatile uint32_t ACR;      // Offset 0x00: Flash Access Control Register
+    volatile uint32_t KEYR;     // Offset 0x04: Flash Key Register
+    volatile uint32_t OPTKEYR;  // Offset 0x08: Flash Option Key Register
+    volatile uint32_t SR;       // Offset 0x0C: Flash Status Register
+    volatile uint32_t CR;       // Offset 0x10: Flash Control Register
+    volatile uint32_t OPTCR;    // Offset 0x14: Flash Option Control Register
+    volatile uint32_t OPTCR1;   // Offset 0x18: Flash Option Control Register 1
+} FLASH_TypeDef;
+
+#define FLASH         ((FLASH_TypeDef *) FLASH_R_BASE)
