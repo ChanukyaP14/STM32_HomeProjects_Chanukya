@@ -13,7 +13,7 @@ void OneMs_Interrupt_Init(uint32_t Ticks)
     SysTick->CTRL |= (1UL); // Counter enable
 }
 
-void SysTick_Maintain(void)
+void SysTick_Handler(void)
 {
     msCounter++;
 }
