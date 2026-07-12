@@ -13,3 +13,4 @@ typedef struct
 #define TICKS 180000
 
 void OneMs_Interrupt_Init(uint32_t Ticks);
+void Delay_msec(uint32_t ms);
