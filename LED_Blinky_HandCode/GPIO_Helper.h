@@ -1,4 +1,5 @@
-#include <stdbool.h> // To include boolean definitions
+#include <stdbool.h>
+#include <GPIO_Config.h> // To include boolean definitions
 
 void GPIO_Write(uint8_t pin, bool value);
 void GPIO_Toggle(uint8_t pin);
