@@ -1,0 +1,3 @@
+../Src/GPIO_Helper.c:3:6:GPIO_Write	2
+../Src/GPIO_Helper.c:14:6:GPIO_Toggle	1
+../Src/GPIO_Helper.c:18:6:GPIO_Read	1

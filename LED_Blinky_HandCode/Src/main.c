@@ -2,6 +2,13 @@
 #include <SysTick_Config.h>
 #include <GPIO_Config.h>
 #include <GPIO_Helper.h>
+
+// Dummy boot entry point the startup script is searching for
+void SystemInit(void)
+{
+
+}
+
 int main(void)
 {
     /* Initialise everything and get things ready bruvvv*/

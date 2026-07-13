@@ -1,3 +1,6 @@
+#ifndef GPIO_CONFIG_H
+#define GPIO_CONFIG_H
+
 #include<HW_Reg_Data.h>
 
 //#############################################################################################################
@@ -26,25 +29,25 @@
 // #define AF_MODE 2
 // #define ANALOG_MODE 3
 /*Converted to enum*/
-typedef enum GPIO_InputMode
+typedef enum 
 {
     INPUT_MODE = 0,
     OUTPUT_MODE,
     AF_MODE,
     ANALOG_MODE
-};
+}GPIO_InputMode;
 
 /* Macros for GPIO pupdr*/
 // #define NPUPD 0
 // #define PULL_UP 1
 // #define PULL_DOWN 2
 /*Converted to enum*/
-typedef enum GPIO_PullMode
+typedef enum 
 {
     NPUPD = 0,
     PULL_UP,
     PULL_DOWN
-};
+}GPIO_PullMode;
 
 /*Macros for GPIO Speed*/
 // #define LOW_SPEED 0
@@ -52,23 +55,23 @@ typedef enum GPIO_PullMode
 // #define FAST_SPEED 2
 // #define HIGH_SPEED 3
 /*Converted to enum*/
-typedef enum GPIO_Speed
+typedef enum
 {
     LOW_SPEED = 0,
     MEDIUM_SPEED,
     FAST_SPEED,
     HIGH_SPEED
-};
+}GPIO_Speed;
 
 /*Macros for GPIO otyper (31-16 bits reserved, 15-0 bits for Configuring 16 GPIO pins)*/
 // #define O_PUSH_PULL 0
 // #define O_OPEN_DRAIN 1
 /*Converted to enum*/
-typedef enum GPIO_OutputType
+typedef enum
 {
     O_PUSH_PULL = 0,
     O_OPEN_DRAIN
-};
+}GPIO_OutputType;
 
 //Points directly to the physical hardware registers
 #define GPIOB   ((GPIO_TypeDef *) GPIOB_BASE)
@@ -101,7 +104,7 @@ typedef struct
 // uint32_t RCC_AHB1ENR = 0x00; //Dummy for RCC_AHB1ENR register
 
 /* Enum for RCC arbitration*/
-typedef enum RCC_GPIO_Which
+typedef enum
 {
     RCC_GPIOA = 0,
     RCC_GPIOB,
@@ -111,10 +114,12 @@ typedef enum RCC_GPIO_Which
     RCC_GPIOF,
     RCC_GPIOG,
     RCC_GPIOH
-};
+}RCC_GPIO_Which;
 
 void Enable_GPIO_Clock(RCC_GPIO_Which GPIO_Which);
 void GPIO_Init(void);
 void GPIO_OutputSet(uint8_t Pin,  GPIO_Speed Speed, GPIO_OutputType Type);
 void GPIO_DefaultSet(uint8_t Pin);
 void GPIO_InputSet(uint8_t Pin, GPIO_Speed Speed, GPIO_PullMode Pull);
+
+#endif

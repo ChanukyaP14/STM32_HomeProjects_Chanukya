@@ -3,7 +3,7 @@ volatile uint32_t msCounter = 0;
 
 void OneMs_Interrupt_Init(uint32_t Ticks)
 {
-    SysTick->LOAD &= ~(uint32_t(0x00FFFFFFUL)); // Clear before set
+    SysTick->LOAD &= ~((uint32_t)(0x00FFFFFFUL)); // Clear before set
     SysTick->LOAD |= (Ticks - 1); // Load value to be set for 1 ms for 180 MHz clock
 
     SysTick->VAL = 0UL; // Clearing value register
