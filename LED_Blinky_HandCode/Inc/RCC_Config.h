@@ -1,3 +1,5 @@
+#include<HW_Reg_Data.h>
+
 typedef struct
 {
     volatile uint32_t CR;         // Offset 0x00: Clock Control Register

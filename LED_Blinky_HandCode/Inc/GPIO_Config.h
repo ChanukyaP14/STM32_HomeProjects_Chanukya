@@ -1,3 +1,5 @@
+#include<HW_Reg_Data.h>
+
 //#############################################################################################################
 /* GPIO section*/
 /* Macros for individual GPIOB pins*/
@@ -24,7 +26,7 @@
 // #define AF_MODE 2
 // #define ANALOG_MODE 3
 /*Converted to enum*/
-enum GPIO_InputMode
+typedef enum GPIO_InputMode
 {
     INPUT_MODE = 0,
     OUTPUT_MODE,
@@ -37,7 +39,7 @@ enum GPIO_InputMode
 // #define PULL_UP 1
 // #define PULL_DOWN 2
 /*Converted to enum*/
-enum GPIO_PullMode
+typedef enum GPIO_PullMode
 {
     NPUPD = 0,
     PULL_UP,
@@ -50,7 +52,7 @@ enum GPIO_PullMode
 // #define FAST_SPEED 2
 // #define HIGH_SPEED 3
 /*Converted to enum*/
-enum GPIO_Speed
+typedef enum GPIO_Speed
 {
     LOW_SPEED = 0,
     MEDIUM_SPEED,
@@ -62,7 +64,7 @@ enum GPIO_Speed
 // #define O_PUSH_PULL 0
 // #define O_OPEN_DRAIN 1
 /*Converted to enum*/
-enum GPIO_OutputType
+typedef enum GPIO_OutputType
 {
     O_PUSH_PULL = 0,
     O_OPEN_DRAIN
@@ -93,48 +95,13 @@ typedef struct
 // uint32_t GPIOB_ODR = 0x00;
 
 /* Function definition for setting default config*/
-void GPIO_DefaultSet(uint8_t Pin)
-{
-    GPIOB->MODER &= ~(3UL << (2 * Pin)); /*Clearing before setting*/
-    GPIOB->MODER |= ANALOG_MODE << (2 * Pin);
-
-    GPIOB->OSPEEDER &= ~(3UL << (2 * Pin)); 
-    GPIOB->OSPEEDER |= (LOW_SPEED << (2 * Pin));
-
-    GPIOB->PUPDR &= ~(3UL << (2 * Pin)); /*Clearing before setting*/
-    GPIOB->PUPDR |= NPUPD << (2 * Pin);
-}
-
-void GPIO_InputSet(uint8_t Pin, GPIO_Speed Speed, GPIO_PullMode Pull)
-{
-    GPIOB->MODER &= ~(3UL << (2 * Pin)); /*Clearing before setting*/
-    GPIOB->MODER |= INPUT_MODE << (2 * Pin);
-
-    GPIOB->OSPEEDER &= ~(3UL << (2 * Pin)); 
-    GPIOB->OSPEEDER |= (Speed << (2 * Pin));
-
-    GPIOB->PUPDR &= ~(3UL << (2 * Pin)); /*Clearing before setting*/
-    GPIOB->PUPDR |= Pull << (2 * Pin);
-}
-
-void GPIO_OutputSet(uint8_t Pin,  GPIO_Speed Speed, GPIO_OutputType Type)
-{
-    GPIOB->MODER &= ~(3UL << (2 * Pin)); /*Clearing before setting*/
-    GPIOB->MODER |= OUTPUT_MODE << (2 * Pin);
-
-    GPIOB->OSPEEDER &= ~(3UL << (2 * Pin)); 
-    GPIOB->OSPEEDER |= (Speed << (2 * Pin));
-
-    GPIOB->OTYPER &= ~(1UL << Pin); /*Clearing before setting*/
-    GPIOB->OTYPER |= (Type << Pin);
-}
 //#############################################################################################################
 /* RCC section*/
 
 // uint32_t RCC_AHB1ENR = 0x00; //Dummy for RCC_AHB1ENR register
 
 /* Enum for RCC arbitration*/
-enum RCC_GPIO_Which
+typedef enum RCC_GPIO_Which
 {
     RCC_GPIOA = 0,
     RCC_GPIOB,
@@ -146,7 +113,8 @@ enum RCC_GPIO_Which
     RCC_GPIOH
 };
 
-void Enable_GPIO_Clock(RCC_GPIO_Which GPIO_Which)
-{
-    RCC->AHB1ENR |= (1UL << GPIO_Which); //No need for clearing as we are only enabling 
-}
+void Enable_GPIO_Clock(RCC_GPIO_Which GPIO_Which);
+void GPIO_Init(void);
+void GPIO_OutputSet(uint8_t Pin,  GPIO_Speed Speed, GPIO_OutputType Type);
+void GPIO_DefaultSet(uint8_t Pin);
+void GPIO_InputSet(uint8_t Pin, GPIO_Speed Speed, GPIO_PullMode Pull);
