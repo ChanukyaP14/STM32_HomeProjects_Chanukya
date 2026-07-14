@@ -19,26 +19,30 @@ int main(void)
     /* Loop function - Do whatever you want yo!*/
     while(1)
     {
-        if(GPIO_Read(PB2))
+        if(GPIO_Read(GPIOB,PB2))
 	  {
-		GPIO_Write(PB0,true);
-		GPIO_Write(PB1,true);
-		GPIO_Write(PB3,true);
+		GPIO_Write(GPIOB,PB0,true);
+		Delay_msec(50);
+		GPIO_Write(GPIOB,PB1,true);
+		Delay_msec(50);
+		GPIO_Write(GPIOB,PB3,true);
 		Delay_msec(100);
-		GPIO_Write(PB0,false);
-		GPIO_Write(PB1,false);
-		GPIO_Write(PB3,false);
+		GPIO_Write(GPIOB,PB0,false);
+		Delay_msec(50);
+		GPIO_Write(GPIOB,PB1,false);
+		Delay_msec(50);
+		GPIO_Write(GPIOB,PB3,false);
 		Delay_msec(100);
 	  }
 	  else
 	  {
-		GPIO_Write(PB0,true);
-		GPIO_Write(PB1,true);
-		GPIO_Write(PB3,true);
+		GPIO_Write(GPIOB,PB0,true);
+		GPIO_Write(GPIOB,PB1,true);
+		GPIO_Write(GPIOB,PB3,true);
 		Delay_msec(500);
-		GPIO_Write(PB0,false);
-		GPIO_Write(PB1,false);
-		GPIO_Write(PB3,false);
+		GPIO_Write(GPIOB,PB0,false);
+		GPIO_Write(GPIOB,PB1,false);
+		GPIO_Write(GPIOB,PB3,false);
 		Delay_msec(500);
 	  }
     }

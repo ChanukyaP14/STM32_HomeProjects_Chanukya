@@ -1,21 +1,21 @@
 #include <GPIO_Helper.h>
 
-void GPIO_Write(uint8_t pin, bool value) // Currently only GPIOB. Can scale it higher in GPIO_Config.h
+void GPIO_Write(GPIO_TypeDef* GPIOx, uint8_t pin, bool value) // Currently only GPIOB. Can scale it higher in GPIO_Config.h
 {
     if(!value)
     {
-        GPIOB->BSRR = 1UL << (16U + pin);
+        GPIOx->BSRR = 1UL << (16U + pin);
     }
     else
     {
-        GPIOB->BSRR = 1UL << pin;
+        GPIOx->BSRR = 1UL << pin;
     }
 }
-void GPIO_Toggle(uint8_t pin) // Currently only GPIOB. Can scale it higher in GPIO_Config.h
+void GPIO_Toggle(GPIO_TypeDef* GPIOx, uint8_t pin) // Currently only GPIOB. Can scale it higher in GPIO_Config.h
 {
-        GPIOB->ODR ^= (1UL << pin);
+        GPIOx->ODR ^= (1UL << pin);
 }
-bool GPIO_Read(uint8_t pin) // Currently only GPIOB. Can scale it higher in GPIO_Config.h
+bool GPIO_Read(GPIO_TypeDef* GPIOx, uint8_t pin) // Currently only GPIOB. Can scale it higher in GPIO_Config.h
 {
-    return (bool)((GPIOB->IDR & (1UL << pin)) >> pin);
+    return (bool)((GPIOx->IDR & (1UL << pin)) >> pin);
 }
