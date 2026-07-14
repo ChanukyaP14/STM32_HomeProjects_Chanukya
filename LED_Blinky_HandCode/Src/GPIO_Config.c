@@ -7,40 +7,40 @@ void Enable_GPIO_Clock(RCC_GPIO_Which GPIO_Which)
     RCC->AHB1ENR |= (1UL << GPIO_Which); //No need for clearing as we are only enabling 
 }
 
-void GPIO_OutputSet(uint8_t Pin,  GPIO_Speed Speed, GPIO_OutputType Type)
+void GPIO_OutputSet(GPIO_TypeDef* GPIOx, uint8_t Pin,  GPIO_Speed Speed, GPIO_OutputType Type)
 {
-    GPIOB->MODER &= ~(3UL << (2 * Pin)); /*Clearing before setting*/
-    GPIOB->MODER |= OUTPUT_MODE << (2 * Pin);
+    GPIOx->MODER &= ~(3UL << (2 * Pin)); /*Clearing before setting*/
+    GPIOx->MODER |= OUTPUT_MODE << (2 * Pin);
 
-    GPIOB->OSPEEDER &= ~(3UL << (2 * Pin)); 
-    GPIOB->OSPEEDER |= (Speed << (2 * Pin));
+    GPIOx->OSPEEDER &= ~(3UL << (2 * Pin)); 
+    GPIOx->OSPEEDER |= (Speed << (2 * Pin));
 
-    GPIOB->OTYPER &= ~(1UL << Pin); /*Clearing before setting*/
-    GPIOB->OTYPER |= (Type << Pin);
+    GPIOx->OTYPER &= ~(1UL << Pin); /*Clearing before setting*/
+    GPIOx->OTYPER |= (Type << Pin);
 }
 
-void GPIO_InputSet(uint8_t Pin, GPIO_Speed Speed, GPIO_PullMode Pull)
+void GPIO_InputSet(GPIO_TypeDef* GPIOx, uint8_t Pin, GPIO_Speed Speed, GPIO_PullMode Pull)
 {
-    GPIOB->MODER &= ~(3UL << (2 * Pin)); /*Clearing before setting*/
-    GPIOB->MODER |= INPUT_MODE << (2 * Pin);
+    GPIOx->MODER &= ~(3UL << (2 * Pin)); /*Clearing before setting*/
+    GPIOx->MODER |= INPUT_MODE << (2 * Pin);
 
-    GPIOB->OSPEEDER &= ~(3UL << (2 * Pin)); 
-    GPIOB->OSPEEDER |= (Speed << (2 * Pin));
+    GPIOx->OSPEEDER &= ~(3UL << (2 * Pin)); 
+    GPIOx->OSPEEDER |= (Speed << (2 * Pin));
 
-    GPIOB->PUPDR &= ~(3UL << (2 * Pin)); /*Clearing before setting*/
-    GPIOB->PUPDR |= Pull << (2 * Pin);
+    GPIOx->PUPDR &= ~(3UL << (2 * Pin)); /*Clearing before setting*/
+    GPIOx->PUPDR |= Pull << (2 * Pin);
 }
 
-void GPIO_DefaultSet(uint8_t Pin)
+void GPIO_DefaultSet(GPIO_TypeDef* GPIOx, uint8_t Pin)
 {
-    GPIOB->MODER &= ~(3UL << (2 * Pin)); /*Clearing before setting*/
-    GPIOB->MODER |= ANALOG_MODE << (2 * Pin);
+    GPIOx->MODER &= ~(3UL << (2 * Pin)); /*Clearing before setting*/
+    GPIOx->MODER |= ANALOG_MODE << (2 * Pin);
 
-    GPIOB->OSPEEDER &= ~(3UL << (2 * Pin)); 
-    GPIOB->OSPEEDER |= (LOW_SPEED << (2 * Pin));
+    GPIOx->OSPEEDER &= ~(3UL << (2 * Pin)); 
+    GPIOx->OSPEEDER |= (LOW_SPEED << (2 * Pin));
 
-    GPIOB->PUPDR &= ~(3UL << (2 * Pin)); /*Clearing before setting*/
-    GPIOB->PUPDR |= NPUPD << (2 * Pin);
+    GPIOx->PUPDR &= ~(3UL << (2 * Pin)); /*Clearing before setting*/
+    GPIOx->PUPDR |= NPUPD << (2 * Pin);
 }
 
 void GPIO_Init(void)
@@ -49,26 +49,26 @@ void GPIO_Init(void)
     Enable_GPIO_Clock(RCC_GPIOB); 
     
     // Enable input and output for desired ones
-    GPIO_OutputSet(PB0,LOW_SPEED,O_PUSH_PULL);
-    GPIO_OutputSet(PB1,LOW_SPEED,O_PUSH_PULL);
+    GPIO_OutputSet(GPIOB,PB0,LOW_SPEED,O_PUSH_PULL);
+    GPIO_OutputSet(GPIOB,PB1,LOW_SPEED,O_PUSH_PULL);
 
-    GPIO_InputSet(PB2,LOW_SPEED,PULL_DOWN);
+    GPIO_InputSet(GPIOB,PB2,LOW_SPEED,PULL_DOWN);
     
-    GPIO_OutputSet(PB3,LOW_SPEED,O_PUSH_PULL);
+    GPIO_OutputSet(GPIOB,PB3,LOW_SPEED,O_PUSH_PULL);
     
     //Rest all GPIOB pins as default setting
-    GPIO_DefaultSet(PB4);
-    GPIO_DefaultSet(PB5);
-    GPIO_DefaultSet(PB6);
-    GPIO_DefaultSet(PB7);
-    GPIO_DefaultSet(PB8);
-    GPIO_DefaultSet(PB9);
-    GPIO_DefaultSet(PB10);
-    GPIO_DefaultSet(PB11);
-    GPIO_DefaultSet(PB12);
-    GPIO_DefaultSet(PB13);
-    GPIO_DefaultSet(PB14);
-    GPIO_DefaultSet(PB15);
+    GPIO_DefaultSet(GPIOB,PB4);
+    GPIO_DefaultSet(GPIOB,PB5);
+    GPIO_DefaultSet(GPIOB,PB6);
+    GPIO_DefaultSet(GPIOB,PB7);
+    GPIO_DefaultSet(GPIOB,PB8);
+    GPIO_DefaultSet(GPIOB,PB9);
+    GPIO_DefaultSet(GPIOB,PB10);
+    GPIO_DefaultSet(GPIOB,PB11);
+    GPIO_DefaultSet(GPIOB,PB12);
+    GPIO_DefaultSet(GPIOB,PB13);
+    GPIO_DefaultSet(GPIOB,PB14);
+    GPIO_DefaultSet(GPIOB,PB15);
 
 }
 

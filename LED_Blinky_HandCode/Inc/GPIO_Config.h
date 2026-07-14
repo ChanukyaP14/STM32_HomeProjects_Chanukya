@@ -74,7 +74,14 @@ typedef enum
 }GPIO_OutputType;
 
 //Points directly to the physical hardware registers
+#define GPIOA   ((GPIO_TypeDef *) GPIOA_BASE)
 #define GPIOB   ((GPIO_TypeDef *) GPIOB_BASE)
+#define GPIOC   ((GPIO_TypeDef *) GPIOC_BASE)
+#define GPIOD   ((GPIO_TypeDef *) GPIOD_BASE)
+#define GPIOE   ((GPIO_TypeDef *) GPIOE_BASE)
+#define GPIOF   ((GPIO_TypeDef *) GPIOF_BASE)
+#define GPIOG   ((GPIO_TypeDef *) GPIOG_BASE)
+#define GPIOH   ((GPIO_TypeDef *) GPIOH_BASE)
 //GPIO Enum including address offsets for its includes
 typedef struct
 {
@@ -118,8 +125,8 @@ typedef enum
 
 void Enable_GPIO_Clock(RCC_GPIO_Which GPIO_Which);
 void GPIO_Init(void);
-void GPIO_OutputSet(uint8_t Pin,  GPIO_Speed Speed, GPIO_OutputType Type);
-void GPIO_DefaultSet(uint8_t Pin);
-void GPIO_InputSet(uint8_t Pin, GPIO_Speed Speed, GPIO_PullMode Pull);
+void GPIO_OutputSet(GPIO_TypeDef* GPIOx, uint8_t Pin,  GPIO_Speed Speed, GPIO_OutputType Type);
+void GPIO_DefaultSet(GPIO_TypeDef* GPIOx, uint8_t Pin);
+void GPIO_InputSet(GPIO_TypeDef* GPIOx, uint8_t Pin, GPIO_Speed Speed, GPIO_PullMode Pull);
 
 #endif
