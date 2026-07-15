@@ -93,6 +93,7 @@ typedef struct
     volatile uint32_t ODR;      // Offset 0x14
     volatile uint32_t BSRR;     // Offset 0x18
     volatile uint32_t LCKR;     // Offset 0x1C
+    volatile uint32_t AFR[2];   /* GPIO alternate function registers,   Address offset: 0x20-0x24 */
 } GPIO_TypeDef;
 // /* Dummy variables for GPIO registers*/
 // uint32_t GPIOB_MODER = 0x00;

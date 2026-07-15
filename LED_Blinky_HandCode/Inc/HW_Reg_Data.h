@@ -3,6 +3,19 @@
 /* --- HARDWARE MAPPING CONFIGURATION --- */
 #define PERIPH_BASE     0x40000000UL
 #define AHB1PERIPH_BASE (PERIPH_BASE + 0x00020000UL)
+#define APB1PERIPH_BASE         (PERIPH_BASE)
+#define APB2PERIPH_BASE         (PERIPH_BASE + 0x00010000UL)
+
+/* APB1 Peripherals */
+#define USART2_BASE             (APB1PERIPH_BASE + 0x4400UL)
+#define USART3_BASE             (APB1PERIPH_BASE + 0x4800UL)
+#define UART4_BASE              (APB1PERIPH_BASE + 0x4C00UL)
+#define UART5_BASE              (APB1PERIPH_BASE + 0x5000UL)
+
+/* APB2 Peripherals */
+#define USART1_BASE             (APB2PERIPH_BASE + 0x1000UL)
+#define USART6_BASE             (APB2PERIPH_BASE + 0x1400UL)
+
 
 /* GPIO Port Base Addresses for STM32F446RE */
 #define GPIOA_BASE      (AHB1PERIPH_BASE + 0x0000UL)
