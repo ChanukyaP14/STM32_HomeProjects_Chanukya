@@ -11,6 +11,7 @@ void SystemInit(void)
 
 }
 
+uint8_t Cnt = 0;
 int main(void)
 {
     /* Initialise everything and get things ready bruvvv*/
@@ -24,6 +25,8 @@ int main(void)
     while(1)
     {
 		USARTx_Write_Str(USART2, "\r\n--- Wapas aaya hu bhai ---\r\n");
+		Cnt++;
+		USARTx_Write_Char(USART2, Cnt);
         if(GPIO_Read(GPIOB,PB2))
 	  {
 		GPIO_Write(GPIOB,PB0,true);

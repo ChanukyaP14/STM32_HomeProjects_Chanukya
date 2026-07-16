@@ -42,14 +42,14 @@ void Enable_USART2(bool BaudRate, bool Parity, uint8_t StopBits)
     if(BaudRate) // If 115200 is the baudrate
     {
         USART2->BRR = 0UL;
-        USART2->BRR |= (8UL << 4);  // Mantissa
-        USART2->BRR |= (11UL);      // Fraction
+        USART2->BRR |= (24UL << 4);  // Mantissa
+        USART2->BRR |= (7UL);      // Fraction
     }
     else // If 9600 is the baudrate
     {
         USART2->BRR = 0UL;
-        USART2->BRR |= (104UL << 4);  // Mantissa
-        USART2->BRR |= (3UL);      // Fraction
+        USART2->BRR |= (293UL << 4);  // Mantissa
+        USART2->BRR |= (0UL);      // Fraction
     }
 
     USART2->CR1 |= (1UL << 13); // Enable USART2
