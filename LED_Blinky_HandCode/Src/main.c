@@ -2,6 +2,8 @@
 #include <SysTick_Config.h>
 #include <GPIO_Config.h>
 #include <GPIO_Helper.h>
+#include<Comm_Config.h>
+#include<Comm_Helper.h>
 
 // Dummy boot entry point the startup script is searching for
 void SystemInit(void)
@@ -12,13 +14,16 @@ void SystemInit(void)
 int main(void)
 {
     /* Initialise everything and get things ready bruvvv*/
-    RCC_Init(); //Initialie clock and configure system clock
-    OneMs_Interrupt_Init(TICKS); // 1 ms interrupt
-    GPIO_Init(); // Initialise GPIOs
-    
+    RCC_Init(); 					//Initialie clock and configure system clock
+    OneMs_Interrupt_Init(TICKS); 	// 1 ms interrupt
+    GPIO_Init(); 					// Initialise GPIOs
+	Comm_Init(); 					// Initialise comms
+    USARTx_Write_Str(USART2, "\r\n--- Shuru ho gya haiii ---\r\n");
+
     /* Loop function - Do whatever you want yo!*/
     while(1)
     {
+		USARTx_Write_Str(USART2, "\r\n--- Wapas aaya hu bhai ---\r\n");
         if(GPIO_Read(GPIOB,PB2))
 	  {
 		GPIO_Write(GPIOB,PB0,true);
