@@ -13,7 +13,7 @@
 
 void Comm_Init(void)
 {
-    Enable_GPIO_Clock(GPIOA);
+    Enable_GPIO_Clock(RCC_GPIOA);
     Enable_USART2(USART_BAUD_HIGH, USART_PARITY_NO, USART_STOP_ONE_BIT);
 }
 

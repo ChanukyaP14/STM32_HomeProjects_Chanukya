@@ -1,6 +1,6 @@
 #include<Comm_Helper.h>
 
-void USARTx_Write_Char(USART_REG USARTx, uint8_t Data)
+void USARTx_Write_Char(USART_REG* USARTx, uint8_t Data)
 {
     while(!(USARTx->SR & (1UL << 7)))
     {
@@ -10,7 +10,7 @@ void USARTx_Write_Char(USART_REG USARTx, uint8_t Data)
 
 }
 
-void USARTx_Write_Str(USART_REG USARTx, const char *str)
+void USARTx_Write_Str(USART_REG* USARTx, const char *str)
 {
     while (*str)
     {
@@ -19,7 +19,7 @@ void USARTx_Write_Str(USART_REG USARTx, const char *str)
     }
 }
 
-uint8_t USARTx_Read_Char(USART_REG USARTx)
+uint8_t USARTx_Read_Char(USART_REG* USARTx)
 {
     while (!(USARTx->SR & (1UL << 5)))
     {

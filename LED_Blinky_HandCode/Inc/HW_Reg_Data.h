@@ -1,4 +1,5 @@
 #include <stdint.h>
+#include <stdbool.h>
 
 /* --- HARDWARE MAPPING CONFIGURATION --- */
 #define PERIPH_BASE     0x40000000UL

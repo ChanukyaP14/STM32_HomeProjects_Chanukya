@@ -1,3 +1,5 @@
+"./Src/Comm_Config.o"
+"./Src/Comm_Helper.o"
 "./Src/GPIO_Config.o"
 "./Src/GPIO_Helper.o"
 "./Src/RCC_Config.o"

@@ -1,0 +1,3 @@
+../Src/Comm_Helper.c:3:6:USARTx_Write_Char	2
+../Src/Comm_Helper.c:13:6:USARTx_Write_Str	2
+../Src/Comm_Helper.c:22:9:USARTx_Read_Char	2

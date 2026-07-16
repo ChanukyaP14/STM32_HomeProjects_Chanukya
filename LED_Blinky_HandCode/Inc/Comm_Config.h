@@ -1,3 +1,8 @@
+#ifndef COMM_CONFIG_H
+#define COMM_CONFIG_H
+
+#include<HW_Reg_Data.h>
+
 typedef struct
 {
     volatile uint32_t SR;     /*!< USART Status register,                    Address offset: 0x00 */
@@ -20,3 +25,5 @@ typedef struct
 
 void Comm_Init(void);
 void Enable_USART2(bool BaudRate, bool Parity, uint8_t StopBits);
+
+#endif
