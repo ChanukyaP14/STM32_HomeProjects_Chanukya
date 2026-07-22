@@ -42,13 +42,6 @@ typedef struct
 void Comm_Init(void);
 void Enable_USART2(bool BaudRate, bool Parity, uint8_t StopBits);
 void Enable_I2C1(void);
-uint8_t MPU6050_Read_Reg(uint8_t dev_addr, uint8_t reg_addr);
-void MPU6050_Write_Reg(uint8_t dev_addr, uint8_t reg_addr, uint8_t data);
-uint8_t I2C1_Read_Nack(void);
-uint8_t I2C1_Read_Ack(void);
-void I2C1_Write_Data(uint8_t data);
-void I2C1_Write_Address(uint8_t address, bool is_read);
-void I2C1_Stop(void);
-void I2C1_Start(void);
+
 
 #endif

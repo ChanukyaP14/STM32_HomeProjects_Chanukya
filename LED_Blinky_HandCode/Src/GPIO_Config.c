@@ -43,7 +43,7 @@ void GPIO_DefaultSet(GPIO_TypeDef* GPIOx, uint8_t Pin)
     GPIOx->PUPDR |= NPUPD << (2 * Pin);
 }
 
-void GPIO_SetMode_I2C(GPIO_TypeDef* GPIOx, uint8 Pin, GPIO_Speed Speed)
+void GPIO_SetMode_I2C(GPIO_TypeDef* GPIOx, uint8_t Pin, GPIO_Speed Speed)
 {
     GPIOx->MODER &= ~(3UL << (2 * Pin)); /*Clearing before setting*/
     GPIOx->MODER |= AF_MODE << (2 * Pin);
@@ -54,8 +54,8 @@ void GPIO_SetMode_I2C(GPIO_TypeDef* GPIOx, uint8 Pin, GPIO_Speed Speed)
     GPIOx->PUPDR &= ~(3UL << (2 * Pin)); /*Clearing before setting*/
     GPIOx->PUPDR |= PULL_UP << (2 * Pin);
 
-    GPIOx->OSPEEDR &= ~(3UL << (2 * Pin));
-    GPIOx->OSPEEDR |= (Speed << (2 * Pin));
+    GPIOx->OSPEEDER &= ~(3UL << (2 * Pin));
+    GPIOx->OSPEEDER |= (Speed << (2 * Pin));
 
     if (Pin < 8)
     {

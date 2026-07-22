@@ -1,3 +1,5 @@
+#ifndef COMM_HELPER_H
+#define COMM_HELPER_H
 #include<Comm_Config.h>
 
 void USARTx_Write_Char(USART_REG* USARTx, uint8_t Data);
@@ -11,3 +13,5 @@ void I2C1_Write_Data(uint8_t data);
 void I2C1_Write_Address(uint8_t address, bool is_read);
 void I2C1_Stop(void);
 void I2C1_Start(void);
+
+#endif

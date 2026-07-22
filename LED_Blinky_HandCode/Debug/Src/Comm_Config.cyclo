@@ -1,2 +1,3 @@
 ../Src/Comm_Config.c:14:6:Comm_Init	1
 ../Src/Comm_Config.c:20:6:Enable_USART2	3
+../Src/Comm_Config.c:58:6:Enable_I2C1	1

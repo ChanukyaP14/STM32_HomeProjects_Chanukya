@@ -1,3 +1,11 @@
 ../Src/Comm_Helper.c:3:6:USARTx_Write_Char	2
 ../Src/Comm_Helper.c:13:6:USARTx_Write_Str	2
 ../Src/Comm_Helper.c:22:9:USARTx_Read_Char	2
+../Src/Comm_Helper.c:34:6:I2C1_Start	2
+../Src/Comm_Helper.c:41:6:I2C1_Stop	1
+../Src/Comm_Helper.c:46:6:I2C1_Write_Address	2
+../Src/Comm_Helper.c:61:6:I2C1_Write_Data	3
+../Src/Comm_Helper.c:71:9:I2C1_Read_Ack	2
+../Src/Comm_Helper.c:81:9:I2C1_Read_Nack	2
+../Src/Comm_Helper.c:95:6:MPU6050_Write_Reg	1
+../Src/Comm_Helper.c:105:9:MPU6050_Read_Reg	1
