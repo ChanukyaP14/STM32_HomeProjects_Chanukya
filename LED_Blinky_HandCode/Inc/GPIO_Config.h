@@ -129,5 +129,6 @@ void GPIO_Init(void);
 void GPIO_OutputSet(GPIO_TypeDef* GPIOx, uint8_t Pin,  GPIO_Speed Speed, GPIO_OutputType Type);
 void GPIO_DefaultSet(GPIO_TypeDef* GPIOx, uint8_t Pin);
 void GPIO_InputSet(GPIO_TypeDef* GPIOx, uint8_t Pin, GPIO_Speed Speed, GPIO_PullMode Pull);
+void GPIO_SetMode_I2C(GPIO_TypeDef* GPIOx, uint8 Pin, GPIO_Speed Speed);
 
 #endif

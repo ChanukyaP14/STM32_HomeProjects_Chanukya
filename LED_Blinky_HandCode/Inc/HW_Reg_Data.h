@@ -17,6 +17,9 @@
 #define USART1_BASE             (APB2PERIPH_BASE + 0x1000UL)
 #define USART6_BASE             (APB2PERIPH_BASE + 0x1400UL)
 
+#define I2C1_BASE     (0x40005400UL)
+#define I2C1          ((I2C_REG *) I2C1_BASE)
+
 
 /* GPIO Port Base Addresses for STM32F446RE */
 #define GPIOA_BASE      (AHB1PERIPH_BASE + 0x0000UL)
@@ -35,3 +38,8 @@
 #define FLASH_R_BASE  0x40023C00UL 
 /* Physical Base Address of the Cortex-M4 SysTick Peripheral */
 #define SYSTICK_BASE    0xE000E010UL 
+
+
+#define MPU6050_ADDR       0x68 // Default I2C address (AD0 pin connected to GND)
+#define MPU6050_WHO_AM_I   0x75 // Should return 0x68
+#define MPU6050_PWR_MGMT_1 0x6B // Power Management 1 Register

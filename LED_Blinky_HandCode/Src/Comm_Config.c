@@ -54,3 +54,118 @@ void Enable_USART2(bool BaudRate, bool Parity, uint8_t StopBits)
 
     USART2->CR1 |= (1UL << 13); // Enable USART2
 }
+
+void Enable_I2C1(void)
+{
+    RCC->AHB1ENR |= (1UL << 1);  // Enable GPIOB clock  even if done already
+    RCC->APB1ENR |= (1UL << 21); // Enable I2C1 clock
+
+    GPIO_SetMode_I2C(GPIOB, PB6, FAST_SPEED);
+    GPIO_SetMode_I2C(GPIOB, PB7, FAST_SPEED);
+
+    // 3. I2C Peripheral Configuration Sequence
+    I2C1->CR1 &= ~(1UL << 0); // Disable Peripheral during setup (PE = 0)
+
+    // Set APB1 Clock Frequency: 45 MHz -> FREQ field = 45 (0x2D)
+    I2C1->CR2 &= ~(0x3FUL);
+    I2C1->CR2 |= (45UL & 0x3FUL);
+
+    // Set Clock Control Register (CCR) for Standard Mode (100 kHz)
+    // CCR = 45 MHz / (2 * 100 kHz) = 225 = 0x0E1
+    I2C1->CCR = 225UL;
+
+    // Set TRISE Register: (1000ns * 45 MHz) + 1 = 46 = 0x2E
+    I2C1->TRISE = 46UL;
+
+    // Enable Peripheral (PE = 1)
+    I2C1->CR1 |= (1UL << 0);
+}
+
+void I2C1_Start(void)
+{
+    I2C1->CR1 |= (1UL << 10); // Enable ACK
+    I2C1->CR1 |= (1UL << 8);  // Generate START condition
+    while (!(I2C1->SR1 & (1UL << 0))); // Poll until Start bit is generated (SB flag in SR1)
+}
+
+void I2C1_Stop(void)
+{
+    I2C1->CR1 |= (1UL << 9); // Generate STOP condition
+}
+
+void I2C1_Write_Address(uint8_t address, bool is_read)
+{
+    // Shift 7-bit address left by 1 and set the LSB for Read (1) or Write (0)
+    uint8_t addr_byte = (address << 1) | (is_read ? 1 : 0);
+    I2C1->DR = addr_byte;
+
+    // Poll until Address is sent (ADDR flag in SR1)
+    while (!(I2C1->SR1 & (1UL << 1)));
+
+    // Clear ADDR flag by reading SR1 followed by SR2
+    volatile uint32_t dummy = I2C1->SR1;
+    dummy = I2C1->SR2;
+    (void)dummy; // Suppress unused variable warning
+}
+
+void I2C1_Write_Data(uint8_t data)
+{
+    // Poll until Data Register Empty (TXE flag in SR1)
+    while (!(I2C1->SR1 & (1UL << 7)));
+    I2C1->DR = data;
+
+    // Poll until Byte Transfer Finished (BTF flag in SR1)
+    while (!(I2C1->SR1 & (1UL << 2)));
+}
+
+uint8_t I2C1_Read_Ack(void)
+{
+    I2C1->CR1 |= (1UL << 10); // Enable ACK bit
+
+    // Poll until Receive Buffer Not Empty (RXNE flag in SR1)
+    while (!(I2C1->SR1 & (1UL << 6)));
+
+    return (uint8_t)(I2C1->DR & 0xFFUL);
+}
+
+uint8_t I2C1_Read_Nack(void)
+{
+    I2C1->CR1 &= ~(1UL << 10); // Clear ACK bit (NACK)
+    
+    I2C1_Stop(); // Generate STOP condition before reading last byte
+
+    // Poll until Receive Buffer Not Empty (RXNE flag in SR1)
+    while (!(I2C1->SR1 & (1UL << 6)));
+
+    return (uint8_t)(I2C1->DR & 0xFFUL);
+}
+
+// Higher-level wrapper to write to an MPU6050 register
+void MPU6050_Write_Reg(uint8_t dev_addr, uint8_t reg_addr, uint8_t data)
+{
+    I2C1_Start();
+    I2C1_Write_Address(dev_addr, false); // Write mode
+    I2C1_Write_Data(reg_addr);           // Target Register
+    I2C1_Write_Data(data);               // Payload
+    I2C1_Stop();
+}
+
+// Higher-level wrapper to read from an MPU6050 register
+uint8_t MPU6050_Read_Reg(uint8_t dev_addr, uint8_t reg_addr)
+{
+    uint8_t value;
+
+    // Step 1: Write target register address
+    I2C1_Start();
+    I2C1_Write_Address(dev_addr, false);
+    I2C1_Write_Data(reg_addr);
+
+    // Step 2: Repeated Start to switch to Read mode
+    I2C1_Start();
+    I2C1_Write_Address(dev_addr, true);
+
+    // Step 3: Read single byte with NACK
+    value = I2C1_Read_Nack();
+
+    return value;
+}

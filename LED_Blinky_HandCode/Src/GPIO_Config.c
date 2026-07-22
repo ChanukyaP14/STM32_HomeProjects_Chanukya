@@ -43,6 +43,33 @@ void GPIO_DefaultSet(GPIO_TypeDef* GPIOx, uint8_t Pin)
     GPIOx->PUPDR |= NPUPD << (2 * Pin);
 }
 
+void GPIO_SetMode_I2C(GPIO_TypeDef* GPIOx, uint8 Pin, GPIO_Speed Speed)
+{
+    GPIOx->MODER &= ~(3UL << (2 * Pin)); /*Clearing before setting*/
+    GPIOx->MODER |= AF_MODE << (2 * Pin);
+
+    GPIOx->OTYPER &= ~(1UL << Pin); /*Clearing before setting*/
+    GPIOx->OTYPER |= (O_OPEN_DRAIN << Pin); 
+
+    GPIOx->PUPDR &= ~(3UL << (2 * Pin)); /*Clearing before setting*/
+    GPIOx->PUPDR |= PULL_UP << (2 * Pin);
+
+    GPIOx->OSPEEDR &= ~(3UL << (2 * Pin));
+    GPIOx->OSPEEDR |= (Speed << (2 * Pin));
+
+    if (Pin < 8)
+    {
+        GPIOx->AFR[0] &= ~(0xFUL << (Pin * 4));
+        GPIOx->AFR[0] |= ((uint32_t)(4UL) << (Pin * 4));
+    }
+    else
+    {
+        GPIOx->AFR[1] &= ~(0xFUL << ((Pin - 8) * 4));
+        GPIOx->AFR[1] |= ((uint32_t)(4UL) << ((Pin - 8) * 4));
+    }
+
+}
+
 void GPIO_Init(void)
 {
     //Enable RCC for GPIOB
@@ -59,8 +86,8 @@ void GPIO_Init(void)
     //Rest all GPIOB pins as default setting
     GPIO_DefaultSet(GPIOB,PB4);
     GPIO_DefaultSet(GPIOB,PB5);
-    GPIO_DefaultSet(GPIOB,PB6);
-    GPIO_DefaultSet(GPIOB,PB7);
+    //GPIO_DefaultSet(GPIOB,PB6);
+    //GPIO_DefaultSet(GPIOB,PB7);
     GPIO_DefaultSet(GPIOB,PB8);
     GPIO_DefaultSet(GPIOB,PB9);
     GPIO_DefaultSet(GPIOB,PB10);

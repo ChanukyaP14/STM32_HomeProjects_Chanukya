@@ -20,7 +20,24 @@ int main(void)
     GPIO_Init(); 					// Initialise GPIOs
 	Comm_Init(); 					// Initialise comms
     USARTx_Write_Str(USART2, "\r\n--- Shuru ho gya haiii ---\r\n");
+	Enable_I2C1();
 
+    USARTx_Write_Str(USART2, "Initializing MPU6050...\r\n");
+
+    // Wake up MPU6050 (default comes up in sleep mode)
+    MPU6050_Write_Reg(MPU6050_ADDR, MPU6050_PWR_MGMT_1, 0x00);
+
+    // Verify connection by reading WHO_AM_I register
+    uint8_t who_am_i = MPU6050_Read_Reg(MPU6050_ADDR, MPU6050_WHO_AM_I);
+
+    if (who_am_i == 0x68)
+    {
+        USARTx_Write_Str(USART2, "MPU6050 Connected Successfully! ID: 0x68\r\n");
+    }
+    else
+    {
+        USARTx_Write_Str(USART2, "MPU6050 Communication Failed!\r\n");
+    }
     /* Loop function - Do whatever you want yo!*/
     while(1)
     {
