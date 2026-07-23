@@ -11,9 +11,12 @@ void SystemInit(void)
 
 }
 
+
 uint8_t Cnt = 0;
 int main(void)
 {
+	MPU6050_Accel_t accel_data;
+	char usart_buf[64];
     /* Initialise everything and get things ready bruvvv*/
     RCC_Init(); 					//Initialie clock and configure system clock
     OneMs_Interrupt_Init(TICKS); 	// 1 ms interrupt
@@ -43,7 +46,17 @@ int main(void)
     {
 		USARTx_Write_Str(USART2, "\r\n--- Wapas aaya hu bhai ---\r\n");
 		Cnt++;
-		USARTx_Write_Char(USART2, Cnt);
+
+		// 1. Read MPU6050 Accel Values
+		        if (who_am_i == 0x68)
+		        {
+		            MPU6050_Read_Accel(&accel_data);
+
+		            // Format data into string buffer and stream via USART2
+		            snprintf(usart_buf, sizeof(usart_buf), "ACCEL -> X: %d | Y: %d | Z: %d\r\n",
+		                     accel_data.x, accel_data.y, accel_data.z);
+		            USARTx_Write_Str(USART2, usart_buf);
+		        }
         if(GPIO_Read(GPIOB,PB2))
 	  {
 		GPIO_Write(GPIOB,PB0,true);
@@ -64,11 +77,11 @@ int main(void)
 		GPIO_Write(GPIOB,PB0,true);
 		GPIO_Write(GPIOB,PB1,true);
 		GPIO_Write(GPIOB,PB3,true);
-		Delay_msec(500);
+		Delay_msec(5000);
 		GPIO_Write(GPIOB,PB0,false);
 		GPIO_Write(GPIOB,PB1,false);
 		GPIO_Write(GPIOB,PB3,false);
-		Delay_msec(500);
+		Delay_msec(5000);
 	  }
     }
 }

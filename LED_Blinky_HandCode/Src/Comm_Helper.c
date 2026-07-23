@@ -120,3 +120,32 @@ uint8_t MPU6050_Read_Reg(uint8_t dev_addr, uint8_t reg_addr)
 
     return value;
 }
+
+
+void MPU6050_Read_Accel(MPU6050_Accel_t *accel)
+{
+    uint8_t buffer[6];
+
+    // 1. Send register address ACCEL_XOUT_H (0x3B)
+    I2C1_Start();
+    I2C1_Write_Address(MPU6050_ADDR, false); // false = Write
+    I2C1_Write_Data(MPU6050_ACCEL_XOUT_H);
+
+    // 2. Repeated start for reading data
+    I2C1_Start();
+    I2C1_Write_Address(MPU6050_ADDR, true);  // true = Read
+
+    // 3. Burst read 6 consecutive bytes
+    buffer[0] = I2C1_Read_Ack();
+    buffer[1] = I2C1_Read_Ack();
+    buffer[2] = I2C1_Read_Ack();
+    buffer[3] = I2C1_Read_Ack();
+    buffer[4] = I2C1_Read_Ack();
+    buffer[5] = I2C1_Read_Nack();
+    I2C1_Stop();
+
+    // 4. Combine high and low bytes
+    accel->x = (int16_t)((buffer[0] << 8) | buffer[1]);
+    accel->y = (int16_t)((buffer[2] << 8) | buffer[3]);
+    accel->z = (int16_t)((buffer[4] << 8) | buffer[5]);
+}
