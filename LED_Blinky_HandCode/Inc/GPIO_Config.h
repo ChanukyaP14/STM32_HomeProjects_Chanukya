@@ -95,6 +95,23 @@ typedef struct
     volatile uint32_t LCKR;     // Offset 0x1C
     volatile uint32_t AFR[2];   /* GPIO alternate function registers,   Address offset: 0x20-0x24 */
 } GPIO_TypeDef;
+
+typedef struct
+{
+  volatile uint32_t CR1;      /* Offset: 0x00 - Control register 1 */
+  volatile uint32_t CR2;      /* Offset: 0x04 - Control register 2 */
+  volatile uint32_t SMCR;     /* Offset: 0x08 - Slave mode control register */
+  volatile uint32_t DIER;     /* Offset: 0x0C - DMA/Interrupt enable register */
+  volatile uint32_t SR;       /* Offset: 0x10 - Status register */
+  volatile uint32_t EGR;      /* Offset: 0x14 - Event generation register */
+  volatile uint32_t CCMR1;    /* Offset: 0x18 - Capture/compare mode register 1 */
+  volatile uint32_t CCMR2;    /* Offset: 0x1C - Capture/compare mode register 2 */
+  volatile uint32_t CCER;     /* Offset: 0x20 - Capture/compare enable register */
+  volatile uint32_t CNT;      /* Offset: 0x24 - Counter register */
+  volatile uint32_t PSC;      /* Offset: 0x28 - Prescaler */
+  volatile uint32_t ARR;      /* Offset: 0x2C - Auto-reload register */
+  /* ... Additional registers ... */
+} TIM_TypeDef;
 // /* Dummy variables for GPIO registers*/
 // uint32_t GPIOB_MODER = 0x00;
 // uint32_t GPIOB_OTYPER = 0x00;
@@ -130,5 +147,7 @@ void GPIO_OutputSet(GPIO_TypeDef* GPIOx, uint8_t Pin,  GPIO_Speed Speed, GPIO_Ou
 void GPIO_DefaultSet(GPIO_TypeDef* GPIOx, uint8_t Pin);
 void GPIO_InputSet(GPIO_TypeDef* GPIOx, uint8_t Pin, GPIO_Speed Speed, GPIO_PullMode Pull);
 void GPIO_SetMode_I2C(GPIO_TypeDef* GPIOx, uint8_t Pin, GPIO_Speed Speed);
+
+void Enable_TIM2();
 
 #endif

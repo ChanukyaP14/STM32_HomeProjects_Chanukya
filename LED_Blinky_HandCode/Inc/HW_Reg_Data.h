@@ -22,6 +22,8 @@
 #define I2C1_BASE     (0x40005400UL)
 #define I2C1          ((I2C_REG *) I2C1_BASE)
 
+#define TIM2_BASE     (APB1PERIPH_BASE + 0x0000UL) /* 0x40000000 */
+#define TIM2          ((TIM_TypeDef  *) TIM2_BASE)
 
 /* GPIO Port Base Addresses for STM32F446RE */
 #define GPIOA_BASE      (AHB1PERIPH_BASE + 0x0000UL)

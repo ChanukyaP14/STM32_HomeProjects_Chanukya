@@ -16,7 +16,8 @@ uint8_t Cnt = 0;
 int main(void)
 {
 	MPU6050_Accel_t accel_data;
-	char usart_buf[64];
+	char usart_buf1[64];
+	char usart_buf2[64];
     /* Initialise everything and get things ready bruvvv*/
     RCC_Init(); 					//Initialie clock and configure system clock
     OneMs_Interrupt_Init(TICKS); 	// 1 ms interrupt
@@ -53,11 +54,29 @@ int main(void)
 		            MPU6050_Read_Accel(&accel_data);
 
 		            // Format data into string buffer and stream via USART2
-		            snprintf(usart_buf, sizeof(usart_buf), "ACCEL -> X: %d | Y: %d | Z: %d\r\n",
+		            snprintf(usart_buf1, sizeof(usart_buf1), "ACCEL -> X: %d | Y: %d | Z: %d\r\n",
 		                     accel_data.x, accel_data.y, accel_data.z);
-		            USARTx_Write_Str(USART2, usart_buf);
+		            USARTx_Write_Str(USART2, usart_buf1);
 		        }
-        if(GPIO_Read(GPIOB,PB2))
+    const float sample_interval = 0.010f; /* 10 milliseconds */
+    const uint16_t motor_ppr = 11;        /* Example: 11 PPR encoder */
+
+        /* Perform a 10ms delay (or trigger from periodic timer interrupt) */
+        for (volatile uint32_t i = 0; i < 160000; i++); 
+
+        uint8_t direction = Encoder_Get_Direction();
+        float speed_rpm  = Encoder_Get_Speed_RPM(sample_interval, motor_ppr);
+
+        /* Process results */
+        if (direction == 0) {
+            snprintf(usart_buf2, sizeof(usart_buf2), "Direction: Forward, Speed %d\r\n", speed_rpm);/* Moving Forward */
+			USARTx_Write_Str(USART2, usart_buf2);
+        } else {
+            snprintf(usart_buf2, sizeof(usart_buf2), "Direction: Reverse, Speed %d\r\n", speed_rpm);/* Moving Backward */
+			USARTx_Write_Str(USART2, usart_buf2);
+		}
+	
+	if(GPIO_Read(GPIOB,PB2))
 	  {
 		GPIO_Write(GPIOB,PB0,true);
 		Delay_msec(50);
@@ -77,11 +96,11 @@ int main(void)
 		GPIO_Write(GPIOB,PB0,true);
 		GPIO_Write(GPIOB,PB1,true);
 		GPIO_Write(GPIOB,PB3,true);
-		Delay_msec(5000);
+		Delay_msec(50);
 		GPIO_Write(GPIOB,PB0,false);
 		GPIO_Write(GPIOB,PB1,false);
 		GPIO_Write(GPIOB,PB3,false);
-		Delay_msec(5000);
+		Delay_msec(50);
 	  }
     }
 }

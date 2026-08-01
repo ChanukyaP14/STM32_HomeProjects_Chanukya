@@ -7,6 +7,56 @@ void Enable_GPIO_Clock(RCC_GPIO_Which GPIO_Which)
     RCC->AHB1ENR |= (1UL << GPIO_Which); //No need for clearing as we are only enabling 
 }
 
+void Enable_TIM2() //Enable TIM2
+{
+    RCC->APB1ENR |= (1UL << 0);
+}
+
+void TIM2_Config(void)
+{
+    Enable_TIM2();
+
+    /* Set SMS[2:0] = 011 (Encoder Mode 3 - 4x resolution) in SMCR (Bits 2:0) */
+    TIM2->SMCR &= ~(7UL << 0);
+    TIM2->SMCR |=  (3UL << 0);
+
+    /* Set CC1S[1:0] = 01 (Bits 1:0) and CC2S[1:0] = 01 (Bits 9:8) in CCMR1 */
+    TIM2->CCMR1 &= ~((3UL << 0) | (3UL << 8));
+    TIM2->CCMR1 |=  ((1UL << 0) | (1UL << 8));
+
+    /* Clear Polarity bits in CCER (Bits 1, 3, 5, 7) for Non-Inverted Signal */
+    TIM2->CCER &= ~((1UL << 1) | (1UL << 3) | (1UL << 5) | (1UL << 7));
+
+    /* Set Prescaler to 0 (No clock division) */
+    TIM2->PSC = 0;
+
+    /* Set Auto-Reload Register to Maximum 32-bit value */
+    TIM2->ARR = 0xFFFFFFFF;
+
+    /* Clear Initial Counter Value */
+    TIM2->CNT = 0;
+
+    /* Enable Counter (Bit 0 CEN in CR1) */
+    TIM2->CR1 |= (1UL << 0);
+}
+
+void GPIO_EncoderSet(GPIO_TypeDef* GPIOx, uint8_t Pin) //Set encoder AF mode for GPIO pins
+{
+    GPIOx->MODER &= ~(3UL << (2 * Pin)); /*Clearing before setting*/
+    GPIOx->MODER |= AF_MODE << (2 * Pin);
+
+    GPIOx->PUPDR &= ~(3UL << (2 * Pin)); /*Clearing before setting*/
+    GPIOx->PUPDR |= PULL_UP << (2 * Pin);
+
+    /* Pins 0..7 use AFR[0] (AFRL), Pins 8..15 use AFR[1] (AFRH) */
+    uint8_t afr_index = Pin / 8;          /* 0 for PA0-PA7, 1 for PA8-PA15 */
+    uint8_t afr_shift = (Pin % 8) * 4;    /* Bit offset within the selected AFR register */
+
+    GPIOA->AFR[afr_index] &= ~(15UL << afr_shift);
+    GPIOA->AFR[afr_index] |=  ((uint32_t)1UL << afr_shift);
+
+}
+
 void GPIO_OutputSet(GPIO_TypeDef* GPIOx, uint8_t Pin,  GPIO_Speed Speed, GPIO_OutputType Type)
 {
     GPIOx->MODER &= ~(3UL << (2 * Pin)); /*Clearing before setting*/
@@ -74,7 +124,12 @@ void GPIO_Init(void)
 {
     //Enable RCC for GPIOB
     Enable_GPIO_Clock(RCC_GPIOB); 
+    Enable_GPIO_Clock(RCC_GPIOA);
     
+    GPIO_EncoderSet(GPIOA, PA0);
+    GPIO_EncoderSet(GPIOA, PA1);
+    TIM2_Config();
+
     // Enable input and output for desired ones
     GPIO_OutputSet(GPIOB,PB0,LOW_SPEED,O_PUSH_PULL);
     GPIO_OutputSet(GPIOB,PB1,LOW_SPEED,O_PUSH_PULL);
@@ -86,6 +141,7 @@ void GPIO_Init(void)
     //Rest all GPIOB pins as default setting
     GPIO_DefaultSet(GPIOB,PB4);
     GPIO_DefaultSet(GPIOB,PB5);
+
     //GPIO_DefaultSet(GPIOB,PB6);
     //GPIO_DefaultSet(GPIOB,PB7);
     GPIO_DefaultSet(GPIOB,PB8);
