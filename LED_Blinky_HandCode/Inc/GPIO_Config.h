@@ -23,6 +23,24 @@
 #define PB14 14
 #define PB15 15
 
+/* Macros for individual GPIOA pins*/
+#define PA0 0
+#define PA1 1
+#define PA2 2
+#define PA3 3
+#define PA4 4
+#define PA5 5
+#define PA6 6
+#define PA7 7
+#define PA8 8
+#define PA9 9
+#define PA10 10
+#define PA11 11
+#define PA12 12
+#define PA13 13
+#define PA14 14
+#define PA15 15
+
 /* Macros for GPIO modes*/
 // #define INPUT_MODE 0
 // #define OUTPUT_MODE 1

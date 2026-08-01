@@ -1,6 +1,9 @@
 ../Src/GPIO_Config.c:5:6:Enable_GPIO_Clock	1
-../Src/GPIO_Config.c:10:6:GPIO_OutputSet	1
-../Src/GPIO_Config.c:22:6:GPIO_InputSet	1
-../Src/GPIO_Config.c:34:6:GPIO_DefaultSet	1
-../Src/GPIO_Config.c:46:6:GPIO_SetMode_I2C	2
-../Src/GPIO_Config.c:73:6:GPIO_Init	1
+../Src/GPIO_Config.c:10:6:Enable_TIM2	1
+../Src/GPIO_Config.c:15:6:TIM2_Config	1
+../Src/GPIO_Config.c:43:6:GPIO_EncoderSet	1
+../Src/GPIO_Config.c:60:6:GPIO_OutputSet	1
+../Src/GPIO_Config.c:72:6:GPIO_InputSet	1
+../Src/GPIO_Config.c:84:6:GPIO_DefaultSet	1
+../Src/GPIO_Config.c:96:6:GPIO_SetMode_I2C	2
+../Src/GPIO_Config.c:123:6:GPIO_Init	1

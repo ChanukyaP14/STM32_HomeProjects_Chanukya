@@ -64,8 +64,8 @@ int main(void)
         /* Perform a 10ms delay (or trigger from periodic timer interrupt) */
         for (volatile uint32_t i = 0; i < 160000; i++); 
 
-        uint8_t direction = Encoder_Get_Direction();
-        float speed_rpm  = Encoder_Get_Speed_RPM(sample_interval, motor_ppr);
+        uint8_t direction = Get_Motor_Direction(MOTOR1);
+        float speed_rpm  = Get_MotorSpeed_RPM(MOTOR1, sample_interval, motor_ppr);
 
         /* Process results */
         if (direction == 0) {

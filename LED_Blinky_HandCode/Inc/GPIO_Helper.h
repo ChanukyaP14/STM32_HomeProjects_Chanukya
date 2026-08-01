@@ -8,3 +8,5 @@
 void GPIO_Write(GPIO_TypeDef* GPIOx,uint8_t pin, bool value);
 void GPIO_Toggle(GPIO_TypeDef* GPIOx,uint8_t pin);
 bool GPIO_Read(GPIO_TypeDef* GPIOx,uint8_t pin);
+bool Get_Motor_Direction (uint8_t Motor);
+float Get_MotorSpeed_RPM(uint8_t Motor, float sample_time_sec, uint16_t encoder_ppr);
