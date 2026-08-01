@@ -2,4 +2,4 @@
 ../Src/GPIO_Helper.c:14:6:GPIO_Toggle	1
 ../Src/GPIO_Helper.c:18:6:GPIO_Read	1
 ../Src/GPIO_Helper.c:23:6:Get_Motor_Direction	2
-../Src/GPIO_Helper.c:35:7:Get_MotorSpeed_RPM	3
+../Src/GPIO_Helper.c:35:9:Get_MotorSpeed_RPM	2

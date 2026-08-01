@@ -58,23 +58,27 @@ int main(void)
 		                     accel_data.x, accel_data.y, accel_data.z);
 		            USARTx_Write_Str(USART2, usart_buf1);
 		        }
-    const float sample_interval = 0.010f; /* 10 milliseconds */
+    const uint16_t sample_interval = 10; /* 10 milliseconds */
     const uint16_t motor_ppr = 11;        /* Example: 11 PPR encoder */
 
         /* Perform a 10ms delay (or trigger from periodic timer interrupt) */
-        for (volatile uint32_t i = 0; i < 160000; i++); 
-
+    Delay_msec(500);
+    USARTx_Write_Str(USART2, "Check1\r\n");
         uint8_t direction = Get_Motor_Direction(MOTOR1);
-        float speed_rpm  = Get_MotorSpeed_RPM(MOTOR1, sample_interval, motor_ppr);
+        USARTx_Write_Str(USART2, "Check2\r\n");
+        int32_t speed_rpm  = Get_MotorSpeed_RPM(MOTOR1, sample_interval, motor_ppr);
+        USARTx_Write_Str(USART2, "Check3\r\n");
 
-        /* Process results */
+        /* Safely cast float to int to prevent stack corruption */
+        int speed_int = (int)speed_rpm;
+
         if (direction == 0) {
-            snprintf(usart_buf2, sizeof(usart_buf2), "Direction: Forward, Speed %d\r\n", speed_rpm);/* Moving Forward */
-			USARTx_Write_Str(USART2, usart_buf2);
+            snprintf(usart_buf2, sizeof(usart_buf2), "Direction: Forward, Speed %d RPM\r\n", speed_int);
         } else {
-            snprintf(usart_buf2, sizeof(usart_buf2), "Direction: Reverse, Speed %d\r\n", speed_rpm);/* Moving Backward */
-			USARTx_Write_Str(USART2, usart_buf2);
-		}
+            snprintf(usart_buf2, sizeof(usart_buf2), "Direction: Reverse, Speed %d RPM\r\n", speed_int);
+        }
+
+        USARTx_Write_Str(USART2, usart_buf2);
 	
 	if(GPIO_Read(GPIOB,PB2))
 	  {
