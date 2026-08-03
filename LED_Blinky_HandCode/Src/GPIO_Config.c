@@ -9,7 +9,11 @@ void Enable_GPIO_Clock(RCC_GPIO_Which GPIO_Which)
 
 void Enable_TIM2() //Enable TIM2
 {
-    RCC->APB1ENR |= (1UL << 0);
+    RCC->APB1ENR |= (1UL << 1);
+}
+void Enable_TIM3() //Enable TIM3
+{
+    RCC->APB1ENR |= (1UL << 1);
 }
 
 void TIM2_Config(void)
@@ -40,6 +44,40 @@ void TIM2_Config(void)
     TIM2->CR1 |= (1UL << 0);
 }
 
+void TIM3_Config(void)
+{
+    /* 1. Enable Peripheral Clock First */
+    Enable_TIM3();
+
+    /* 2. Disable counter during configuration */
+    TIM3->CR1 &= ~(1UL << 0);
+
+    /* 3. Ensure interrupts are disabled (prevents unhandled IRQ hangs) */
+    TIM3->DIER = 0;
+
+    /* 4. Set SMS[2:0] = 011 (Encoder Mode 3 - 4x resolution) in SMCR (Bits 2:0) */
+    TIM3->SMCR &= ~(7UL << 0);
+    TIM3->SMCR |=  (3UL << 0);
+
+    /* 5. Set CC1S[1:0] = 01 (Bits 1:0) and CC2S[1:0] = 01 (Bits 9:8) in CCMR1 */
+    TIM3->CCMR1 &= ~((3UL << 0) | (3UL << 8));
+    TIM3->CCMR1 |=  ((1UL << 0) | (1UL << 8));
+
+    /* 6. Clear Polarity bits in CCER for CH1 (bits 1, 3) and CH2 (bits 5, 7) */
+    TIM3->CCER &= ~((1UL << 1) | (1UL << 3) | (1UL << 5) | (1UL << 7));
+
+    /* 7. Prescaler to 0 (No clock division) */
+    TIM3->PSC = 0;
+
+    /* 8. Set Auto-Reload Register to 16-bit Maximum Value (65535) */
+    TIM3->ARR = 0xFFFF;
+
+    /* 9. Reset Counter Value */
+    TIM3->CNT = 0;
+
+    /* 10. Enable Counter (Bit 0 CEN in CR1) */
+    TIM3->CR1 |= (1UL << 0);
+}
 void GPIO_EncoderSet(GPIO_TypeDef* GPIOx, uint8_t Pin) //Set encoder AF mode for GPIO pins
 {
     GPIOx->MODER &= ~(3UL << (2 * Pin)); /*Clearing before setting*/
@@ -129,6 +167,10 @@ void GPIO_Init(void)
     GPIO_EncoderSet(GPIOA, PA0);
     GPIO_EncoderSet(GPIOA, PA1);
     TIM2_Config();
+
+    GPIO_EncoderSet(GPIOA, PA6);
+    GPIO_EncoderSet(GPIOA, PA7);
+    TIM3_Config();
 
     // Enable input and output for desired ones
     GPIO_OutputSet(GPIOB,PB0,LOW_SPEED,O_PUSH_PULL);

@@ -167,5 +167,8 @@ void GPIO_InputSet(GPIO_TypeDef* GPIOx, uint8_t Pin, GPIO_Speed Speed, GPIO_Pull
 void GPIO_SetMode_I2C(GPIO_TypeDef* GPIOx, uint8_t Pin, GPIO_Speed Speed);
 
 void Enable_TIM2();
+void Enable_TIM3();
+void TIM2_Config(void);
+void TIM3_Config(void);
 
 #endif

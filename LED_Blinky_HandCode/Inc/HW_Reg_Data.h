@@ -25,6 +25,9 @@
 #define TIM2_BASE     (APB1PERIPH_BASE + 0x0000UL) /* 0x40000000 */
 #define TIM2          ((TIM_TypeDef  *) TIM2_BASE)
 
+#define TIM3_BASE     (APB1PERIPH_BASE + 0x0400UL) /* 0x40000400 */
+#define TIM3          ((TIM_TypeDef  *) TIM3_BASE)
+
 /* GPIO Port Base Addresses for STM32F446RE */
 #define GPIOA_BASE      (AHB1PERIPH_BASE + 0x0000UL)
 #define GPIOB_BASE      (AHB1PERIPH_BASE + 0x0400UL)
