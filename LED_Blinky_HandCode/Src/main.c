@@ -61,7 +61,6 @@ int main(void)
 		const uint16_t motor_ppr = 11;		 /* Example: 11 PPR encoder */
 
 		/* Perform a 10ms delay (or trigger from periodic timer interrupt) */
-		Delay_msec(100);
 		uint8_t directionA = Get_Motor_Direction(MOTOR1);
 		int32_t speed_rpmA = Get_MotorSpeed_RPM(MOTOR1, sample_interval, motor_ppr);
 		uint8_t directionB = Get_Motor_Direction(MOTOR2);
@@ -89,5 +88,7 @@ int main(void)
 		}
 		USARTx_Write_Str(USART2, usart_buf2);
 		USARTx_Write_Str(USART2, usart_buf3);
+
+		Delay_msec(1000);
 	}
 }
