@@ -58,37 +58,47 @@ int main(void)
 			USARTx_Write_Str(USART2, usart_buf1);
 		}
 		const uint16_t sample_interval = 10; /* 10 milliseconds */
-		const uint16_t motor_ppr = 11;		 /* Example: 11 PPR encoder */
+		const uint16_t motor_ppr = 11;       /* 11 PPR encoder */
 
-		/* Perform a 10ms delay (or trigger from periodic timer interrupt) */
+		/* 1. ACTUAL 10ms DELAY to let encoder pulses accumulate in hardware counters */
+		Delay_msec(10);
+
+		/* 2. Read Motor 1 */
 		uint8_t directionA = Get_Motor_Direction(MOTOR1);
 		int32_t speed_rpmA = Get_MotorSpeed_RPM(MOTOR1, sample_interval, motor_ppr);
+
+		/* 3. Read Motor 2 */
 		uint8_t directionB = Get_Motor_Direction(MOTOR2);
 		int32_t speed_rpmB = Get_MotorSpeed_RPM(MOTOR2, sample_interval, motor_ppr);
 
-		/* Safely cast float to int to prevent stack corruption */
-		int speed_intA = (int)speed_rpmA;
-		int speed_intB = (int)speed_rpmB;
-
+		/* 4. Format Output Buffers */
 		if (directionA == 0)
 		{
-			snprintf(usart_buf2, sizeof(usart_buf2), "DirectionA: Forward, SpeedA %d RPM\r\n", speed_intA);
+		    snprintf(usart_buf2, sizeof(usart_buf2), "DirectionA: Reverse, SpeedA %ld RPM\r\n", speed_rpmA);
 		}
 		else
 		{
-			snprintf(usart_buf2, sizeof(usart_buf2), "DirectionA: Reverse, SpeedA %d RPM\r\n", speed_intA);
+		    snprintf(usart_buf2, sizeof(usart_buf2), "DirectionA: Forward, SpeedA %ld RPM\r\n", speed_rpmA);
 		}
+
 		if (directionB == 0)
 		{
-			snprintf(usart_buf3, sizeof(usart_buf3), "DirectionB: Forward, SpeedB %d RPM\r\n", speed_intB);
+		    snprintf(usart_buf3, sizeof(usart_buf3), "DirectionB: Forward, SpeedB %ld RPM\r\n", speed_rpmB);
 		}
 		else
 		{
-			snprintf(usart_buf3, sizeof(usart_buf3), "DirectionB: Reverse, SpeedB %d RPM\r\n", speed_intB);
+		    snprintf(usart_buf3, sizeof(usart_buf3), "DirectionB: Reverse, SpeedB %ld RPM\r\n", speed_rpmB);
 		}
+
+		/* 5. Transmit via USART */
 		USARTx_Write_Str(USART2, usart_buf2);
 		USARTx_Write_Str(USART2, usart_buf3);
 
+		/* Direct register read check */
+		snprintf(usart_buf1, sizeof(usart_buf1), "CNT1: %lu | CNT2: %u\r\n",
+		         TIM2->CNT, (uint16_t)TIM3->CNT);
+		USARTx_Write_Str(USART2, usart_buf1);
+		Delay_msec(100);
 		Delay_msec(1000);
 	}
 }

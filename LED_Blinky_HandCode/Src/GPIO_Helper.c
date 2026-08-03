@@ -28,30 +28,49 @@ bool Get_Motor_Direction (uint8_t Motor)
     }
     else
     {
-         return (uint8_t)((TIM2->CR1 >> 4) & 0x01UL); //Change to TIM3 when Motor2 is also used
+         return (uint8_t)((TIM3->CR1 >> 4) & 0x01UL); //Change to TIM3 when Motor2 is also used
     }
 }
 
 int32_t Get_MotorSpeed_RPM(uint8_t Motor, uint16_t sample_time_ms, uint16_t encoder_ppr)
 {
-    static int32_t prev_count = 0;
+    /* Separate previous count registers for each motor */
+    static int32_t prev_count_m1 = 0;
+    static int32_t prev_count_m2 = 0;
     
-    /* 1. Read hardware counter */
-    int32_t current_count = (int32_t)TIM2->CNT; 
-    
-    /* 2. Compute tick delta */
-    int32_t delta_ticks = current_count - prev_count;
-    prev_count = current_count;
+    int32_t current_count = 0;
+    int32_t delta_ticks = 0;
 
+    if (Motor == 0) /* MOTOR1 -> TIM2 (32-bit Timer) */
+    {
+        current_count = (int32_t)TIM2->CNT;
+        delta_ticks = current_count - prev_count_m1;
+        prev_count_m1 = current_count;
+    }
+    else /* MOTOR2 -> TIM3 (16-bit Timer) */
+    {
+        /* Cast to int16_t so 16-bit rollover at 65535 is handled naturally */
+        int16_t count16 = (int16_t)TIM3->CNT;
+        int16_t prev16  = (int16_t)prev_count_m2;
+
+        delta_ticks = (int32_t)(count16 - prev16);
+        prev_count_m2 = (int32_t)count16;
+    }
+
+    /* Absolute delta for magnitude */
     if (delta_ticks < 0) {
         delta_ticks = -delta_ticks;
     }
 
-    /* 3. Pure Integer RPM Calculation:
-     * RPM = (delta_ticks * 60 * 1000) / (PPR * 4 * sample_time_ms)
-     */
+    /* Total encoder transitions in 1 full revolution (4x mode) */
     uint32_t total_pulses_per_rev = (uint32_t)encoder_ppr * 4U;
-    int32_t rpm = (delta_ticks * 60000L) / (int32_t)(total_pulses_per_rev * sample_time_ms);
+
+    /* Avoid division by zero */
+    uint32_t denominator = total_pulses_per_rev * (uint32_t)sample_time_ms;
+    if (denominator == 0) return 0;
+
+    /* Calculate RPM using 64-bit intermediate math to prevent overflow before division */
+    int32_t rpm = (int32_t)(((int64_t)delta_ticks * 60000LL) / denominator);
 
     return rpm;
 }

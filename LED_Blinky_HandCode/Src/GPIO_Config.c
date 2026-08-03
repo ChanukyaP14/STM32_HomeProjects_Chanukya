@@ -9,7 +9,7 @@ void Enable_GPIO_Clock(RCC_GPIO_Which GPIO_Which)
 
 void Enable_TIM2() //Enable TIM2
 {
-    RCC->APB1ENR |= (1UL << 1);
+    RCC->APB1ENR |= (1UL << 0);
 }
 void Enable_TIM3() //Enable TIM3
 {
@@ -19,7 +19,8 @@ void Enable_TIM3() //Enable TIM3
 void TIM2_Config(void)
 {
     Enable_TIM2();
-
+    /*Ensure interrupts are disabled (prevents unhandled IRQ hangs) */
+    TIM2->DIER = 0;
     /* Set SMS[2:0] = 011 (Encoder Mode 3 - 4x resolution) in SMCR (Bits 2:0) */
     TIM2->SMCR &= ~(7UL << 0);
     TIM2->SMCR |=  (3UL << 0);
@@ -78,21 +79,19 @@ void TIM3_Config(void)
     /* 10. Enable Counter (Bit 0 CEN in CR1) */
     TIM3->CR1 |= (1UL << 0);
 }
-void GPIO_EncoderSet(GPIO_TypeDef* GPIOx, uint8_t Pin) //Set encoder AF mode for GPIO pins
+void GPIO_EncoderSet(GPIO_TypeDef* GPIOx, uint8_t Pin, uint8_t AF_Num)
 {
-    GPIOx->MODER &= ~(3UL << (2 * Pin)); /*Clearing before setting*/
-    GPIOx->MODER |= AF_MODE << (2 * Pin);
+    GPIOx->MODER &= ~(3UL << (2 * Pin));
+    GPIOx->MODER |= (AF_MODE << (2 * Pin));
 
-    GPIOx->PUPDR &= ~(3UL << (2 * Pin)); /*Clearing before setting*/
-    GPIOx->PUPDR |= PULL_UP << (2 * Pin);
+    GPIOx->PUPDR &= ~(3UL << (2 * Pin));
+    GPIOx->PUPDR |= (PULL_UP << (2 * Pin));
 
-    /* Pins 0..7 use AFR[0] (AFRL), Pins 8..15 use AFR[1] (AFRH) */
-    uint8_t afr_index = Pin / 8;          /* 0 for PA0-PA7, 1 for PA8-PA15 */
-    uint8_t afr_shift = (Pin % 8) * 4;    /* Bit offset within the selected AFR register */
+    uint8_t afr_index = Pin / 8;
+    uint8_t afr_shift = (Pin % 8) * 4;
 
-    GPIOA->AFR[afr_index] &= ~(15UL << afr_shift);
-    GPIOA->AFR[afr_index] |=  ((uint32_t)1UL << afr_shift);
-
+    GPIOx->AFR[afr_index] &= ~(15UL << afr_shift);
+    GPIOx->AFR[afr_index] |=  ((uint32_t)AF_Num << afr_shift);
 }
 
 void GPIO_OutputSet(GPIO_TypeDef* GPIOx, uint8_t Pin,  GPIO_Speed Speed, GPIO_OutputType Type)
@@ -164,23 +163,21 @@ void GPIO_Init(void)
     Enable_GPIO_Clock(RCC_GPIOB); 
     Enable_GPIO_Clock(RCC_GPIOA);
     
-    GPIO_EncoderSet(GPIOA, PA0);
-    GPIO_EncoderSet(GPIOA, PA1);
-    TIM2_Config();
+    /* Motor 1: TIM2 -> PA0, PA1 (AF1) */
+        GPIO_EncoderSet(GPIOA, PA0, 1);
+        GPIO_EncoderSet(GPIOA, PA1, 1);
+        TIM2_Config();
 
-    GPIO_EncoderSet(GPIOA, PA6);
-    GPIO_EncoderSet(GPIOA, PA7);
-    TIM3_Config();
-
-    // Enable input and output for desired ones
-    GPIO_OutputSet(GPIOB,PB0,LOW_SPEED,O_PUSH_PULL);
-    GPIO_OutputSet(GPIOB,PB1,LOW_SPEED,O_PUSH_PULL);
-
-    GPIO_InputSet(GPIOB,PB2,LOW_SPEED,PULL_DOWN);
-    
-    GPIO_OutputSet(GPIOB,PB3,LOW_SPEED,O_PUSH_PULL);
+        /* Motor 2: TIM3 -> PA6, PA7 (AF2) */
+        GPIO_EncoderSet(GPIOA, PA6, 2);
+        GPIO_EncoderSet(GPIOA, PA7, 2);
+        TIM3_Config();
     
     //Rest all GPIOB pins as default setting
+    GPIO_DefaultSet(GPIOB,PB0);
+    GPIO_DefaultSet(GPIOB,PB1);
+    GPIO_DefaultSet(GPIOB,PB2);
+    GPIO_DefaultSet(GPIOB,PB3);
     GPIO_DefaultSet(GPIOB,PB4);
     GPIO_DefaultSet(GPIOB,PB5);
 
