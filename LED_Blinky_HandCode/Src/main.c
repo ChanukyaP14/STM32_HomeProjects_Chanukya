@@ -5,6 +5,8 @@
 #include <Comm_Config.h>
 #include <Comm_Helper.h>
 
+#define GEAR_RATIO 150
+
 // Dummy boot entry point the startup script is searching for
 void SystemInit(void)
 {
@@ -65,11 +67,11 @@ int main(void)
 
 		/* 2. Read Motor 1 */
 		uint8_t directionA = Get_Motor_Direction(MOTOR1);
-		int32_t speed_rpmA = Get_MotorSpeed_RPM(MOTOR1, sample_interval, motor_ppr);
+		int32_t speed_rpmA = Get_MotorSpeed_RPM(MOTOR1, sample_interval, motor_ppr)/GEAR_RATIO;
 
 		/* 3. Read Motor 2 */
 		uint8_t directionB = Get_Motor_Direction(MOTOR2);
-		int32_t speed_rpmB = Get_MotorSpeed_RPM(MOTOR2, sample_interval, motor_ppr);
+		int32_t speed_rpmB = Get_MotorSpeed_RPM(MOTOR2, sample_interval, motor_ppr)/GEAR_RATIO;
 
 		/* 4. Format Output Buffers */
 		if (directionA == 0)
@@ -93,12 +95,7 @@ int main(void)
 		/* 5. Transmit via USART */
 		USARTx_Write_Str(USART2, usart_buf2);
 		USARTx_Write_Str(USART2, usart_buf3);
-
-		/* Direct register read check */
-		snprintf(usart_buf1, sizeof(usart_buf1), "CNT1: %lu | CNT2: %u\r\n",
-		         TIM2->CNT, (uint16_t)TIM3->CNT);
-		USARTx_Write_Str(USART2, usart_buf1);
-		Delay_msec(100);
-		Delay_msec(1000);
+		Delay_msec(500);
+		USARTx_Write_Str(USART2, "Cycle Complete!\r\n\n\n");
 	}
 }
