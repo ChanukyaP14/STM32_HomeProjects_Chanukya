@@ -6,6 +6,8 @@
 #include <Comm_Helper.h>
 
 #define GEAR_RATIO 150
+#define PI         31416
+#define WHEEL_RADIUS 17
 
 // Dummy boot entry point the startup script is searching for
 void SystemInit(void)
@@ -68,28 +70,30 @@ int main(void)
 		/* 2. Read Motor 1 */
 		uint8_t directionA = Get_Motor_Direction(MOTOR1);
 		int32_t speed_rpmA = Get_MotorSpeed_RPM(MOTOR1, sample_interval, motor_ppr)/GEAR_RATIO;
+		int32_t speedA = (int32_t)(((int64_t)speed_rpmA * 2LL * PI * WHEEL_RADIUS) / 600000LL);
 
 		/* 3. Read Motor 2 */
 		uint8_t directionB = Get_Motor_Direction(MOTOR2);
 		int32_t speed_rpmB = Get_MotorSpeed_RPM(MOTOR2, sample_interval, motor_ppr)/GEAR_RATIO;
+		int32_t speedB = (int32_t)(((int64_t)speed_rpmB * 2LL * PI * WHEEL_RADIUS) / 600000LL);
 
 		/* 4. Format Output Buffers */
 		if (directionA == 0)
 		{
-		    snprintf(usart_buf2, sizeof(usart_buf2), "DirectionA: Reverse, SpeedA %ld RPM\r\n", speed_rpmA);
+		    snprintf(usart_buf2, sizeof(usart_buf2), "DirectionA: Reverse, SpeedA %ld RPM\r\n", speedA);
 		}
 		else
 		{
-		    snprintf(usart_buf2, sizeof(usart_buf2), "DirectionA: Forward, SpeedA %ld RPM\r\n", speed_rpmA);
+		    snprintf(usart_buf2, sizeof(usart_buf2), "DirectionA: Forward, SpeedA %ld RPM\r\n", speedA);
 		}
 
 		if (directionB == 0)
 		{
-		    snprintf(usart_buf3, sizeof(usart_buf3), "DirectionB: Forward, SpeedB %ld RPM\r\n", speed_rpmB);
+		    snprintf(usart_buf3, sizeof(usart_buf3), "DirectionB: Forward, SpeedB %ld RPM\r\n", speedB);
 		}
 		else
 		{
-		    snprintf(usart_buf3, sizeof(usart_buf3), "DirectionB: Reverse, SpeedB %ld RPM\r\n", speed_rpmB);
+		    snprintf(usart_buf3, sizeof(usart_buf3), "DirectionB: Reverse, SpeedB %ld RPM\r\n", speedB);
 		}
 
 		/* 5. Transmit via USART */
