@@ -8,6 +8,7 @@
 #define GEAR_RATIO 150
 #define PI         31416
 #define WHEEL_RADIUS 17
+#define G_ACC 16384
 
 // Dummy boot entry point the startup script is searching for
 void SystemInit(void)
