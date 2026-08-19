@@ -4,6 +4,7 @@
 #include <GPIO_Helper.h>
 #include <Comm_Config.h>
 #include <Comm_Helper.h>
+#include <SimulinkLogic_Robot.h>
 
 #define GEAR_RATIO 150
 #define PI         31416
@@ -23,6 +24,7 @@ int main(void)
 	char usart_buf1[64];
 	char usart_buf2[64];
 	char usart_buf3[64];
+	char usart_buf4[64];
 	/* Initialise everything and get things ready bruvvv*/
 	RCC_Init();					 // Initialie clock and configure system clock
 	OneMs_Interrupt_Init(TICKS); // 1 ms interrupt
@@ -30,6 +32,8 @@ int main(void)
 	Comm_Init();				 // Initialise comms
 	USARTx_Write_Str(USART2, "\r\n--- Shuru ho gya haiii ---\r\n");
 	Enable_I2C1();
+
+	SimulinkLogic_Robot_initialize(); //Init the Simulink logic
 
 	USARTx_Write_Str(USART2, "Initializing MPU6050...\r\n");
 
@@ -100,7 +104,11 @@ int main(void)
 		/* 5. Transmit via USART */
 		USARTx_Write_Str(USART2, usart_buf2);
 		USARTx_Write_Str(USART2, usart_buf3);
-		Delay_msec(500);
+		Delay_msec(50);
+		PeriodicCaller();
+		snprintf(usart_buf4, sizeof(usart_buf4), "Motor1:	%d, \r\n Motor2:	%d", SimulinkLogic_Robot_Y.Req_M1,SimulinkLogic_Robot_Y.Req_M2);
 		USARTx_Write_Str(USART2, "Cycle Complete!\r\n\n\n");
+
+
 	}
 }
