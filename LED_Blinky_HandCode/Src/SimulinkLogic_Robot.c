@@ -49,6 +49,14 @@ ExtU_SimulinkLogic_Robot_T SimulinkLogic_Robot_U;
 /* External outputs (root outports fed by signals with default storage) */
 ExtY_SimulinkLogic_Robot_T SimulinkLogic_Robot_Y;
 
+
+/* Constant parameters (default storage) */
+const ConstB_SimulinkLogic_Robot_T SimulinkLogic_Robot_ConstB = {
+  /* Computed Parameter: Compare
+   * Referenced by: '<S10>/Compare'
+   */
+  true
+};
 /* Real-time model */
 static RT_MODEL_SimulinkLogic_Robot_T SimulinkLogic_Robot_M_;
 RT_MODEL_SimulinkLogic_Robot_T *const SimulinkLogic_Robot_M =

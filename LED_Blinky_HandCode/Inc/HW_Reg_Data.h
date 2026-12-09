@@ -51,3 +51,11 @@
 #define MPU6050_WHO_AM_I   0x75 // Should return 0x68
 #define MPU6050_PWR_MGMT_1 0x6B // Power Management 1 Register
 #define MPU6050_ACCEL_XOUT_H  0x3B
+
+
+/* ---- Cortex-M4 System Control Block ---- */
+#define SCB_CPACR_ADDR        0xE000ED88UL
+#define SCB_CPACR             (*(volatile uint32_t *)SCB_CPACR_ADDR)
+
+#define CPACR_CP10_CP11_POS   20U
+#define CPACR_CP10_CP11_FULL  (0xFUL << CPACR_CP10_CP11_POS)   /* CP10 and CP11 full access */

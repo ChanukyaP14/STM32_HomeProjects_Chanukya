@@ -11,10 +11,17 @@
 #define WHEEL_RADIUS 17
 #define G_ACC 16384
 
+#define PI_F             3.14159265f
+#define WHEEL_RADIUS_F  17.0f
+
+
+
 // Dummy boot entry point the startup script is searching for
 void SystemInit(void)
 {
-	
+	SCB_CPACR |= CPACR_CP10_CP11_FULL;   /* enable the FPU */
+	    __asm volatile ("dsb");
+	    __asm volatile ("isb");
 }
 
 uint8_t Cnt = 0;
@@ -22,8 +29,8 @@ int main(void)
 {
 	MPU6050_Accel_t accel_data;
 	char usart_buf1[64];
-	char usart_buf2[64];
-	char usart_buf3[64];
+	char usart_buf2[128];
+	char usart_buf3[128];
 	char usart_buf4[64];
 	/* Initialise everything and get things ready bruvvv*/
 	RCC_Init();					 // Initialie clock and configure system clock
@@ -75,36 +82,40 @@ int main(void)
 		/* 2. Read Motor 1 */
 		uint8_t directionA = Get_Motor_Direction(MOTOR1);
 		int32_t speed_rpmA = Get_MotorSpeed_RPM(MOTOR1, sample_interval, motor_ppr)/GEAR_RATIO;
-		int32_t speedA = (int32_t)(((int64_t)speed_rpmA * 2LL * PI * WHEEL_RADIUS) / 600000LL);
+		float rpmA_f = Get_MotorSpeed_RPM_F(MOTOR1, sample_interval, motor_ppr) / GEAR_RATIO;   /* GEAR_RATIO as 150.0f */
+		float speedA_f = rpmA_f * 2.0f * PI_F * WHEEL_RADIUS_F / 60.0f;   /* mm/s */
+		int32_t speedA_int = (int32_t)(((int64_t)speed_rpmA * 2LL * PI * WHEEL_RADIUS) / 600000LL);
 
 		/* 3. Read Motor 2 */
 		uint8_t directionB = Get_Motor_Direction(MOTOR2);
 		int32_t speed_rpmB = Get_MotorSpeed_RPM(MOTOR2, sample_interval, motor_ppr)/GEAR_RATIO;
-		int32_t speedB = (int32_t)(((int64_t)speed_rpmB * 2LL * PI * WHEEL_RADIUS) / 600000LL);
+		float rpmB_f = Get_MotorSpeed_RPM_F(MOTOR2, sample_interval, motor_ppr) / GEAR_RATIO;
+		float speedB_f = rpmB_f * 2.0f * PI_F * WHEEL_RADIUS_F / 60.0f;   /* mm/s */
+		int32_t speedB_int = (int32_t)(((int64_t)speed_rpmB * 2LL * PI * WHEEL_RADIUS) / 600000LL);
 
 		/* 4. Format Output Buffers */
 		if (directionA == 0)
 		{
-		    snprintf(usart_buf2, sizeof(usart_buf2), "DirectionA: Reverse, SpeedA %ld RPM\r\n", speedA);
+		    snprintf(usart_buf2, sizeof(usart_buf2), "DirectionA: Reverse, SpeedA_int %ld RPM, SpeedA_f %.2f RPM\r\n", speedA_int, speedA_f);
 		}
 		else
 		{
-		    snprintf(usart_buf2, sizeof(usart_buf2), "DirectionA: Forward, SpeedA %ld RPM\r\n", speedA);
+		    snprintf(usart_buf2, sizeof(usart_buf2), "DirectionA: Forward, SpeedA_int %ld RPM, SpeedA_f %.2f RPM\r\n", speedA_int, speedA_f);
 		}
 
 		if (directionB == 0)
 		{
-		    snprintf(usart_buf3, sizeof(usart_buf3), "DirectionB: Forward, SpeedB %ld RPM\r\n", speedB);
+		    snprintf(usart_buf3, sizeof(usart_buf3), "DirectionB: Forward, SpeedB_int %ld RPM, SpeedB_f %.2f RPM\r\n", speedB_int, speedB_f);
 		}
 		else
 		{
-		    snprintf(usart_buf3, sizeof(usart_buf3), "DirectionB: Reverse, SpeedB %ld RPM\r\n", speedB);
+		    snprintf(usart_buf3, sizeof(usart_buf3), "DirectionB: Reverse, SpeedB_int %ld RPM, SpeedB_f %.2f RPM\r\n", speedB_int, speedB_f);
 		}
 
 		/* 5. Transmit via USART */
 		USARTx_Write_Str(USART2, usart_buf2);
 		USARTx_Write_Str(USART2, usart_buf3);
-		Delay_msec(50);
+		Delay_msec(1000);
 		PeriodicCaller();
 		snprintf(usart_buf4, sizeof(usart_buf4), "Motor1:	%d, \r\n Motor2:	%d", SimulinkLogic_Robot_Y.Req_M1,SimulinkLogic_Robot_Y.Req_M2);
 		USARTx_Write_Str(USART2, "Cycle Complete!\r\n\n\n");

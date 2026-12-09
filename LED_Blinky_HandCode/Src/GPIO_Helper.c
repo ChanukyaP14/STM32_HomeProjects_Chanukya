@@ -74,3 +74,40 @@ int32_t Get_MotorSpeed_RPM(uint8_t Motor, uint16_t sample_time_ms, uint16_t enco
 
     return rpm;
 }
+
+
+float Get_MotorSpeed_RPM_F(uint8_t Motor, float sample_time_ms, uint16_t encoder_ppr)
+{
+    /* Own previous-count registers, independent of Get_MotorSpeed_RPM() */
+    static int32_t prev_count_m1 = 0;
+    static int32_t prev_count_m2 = 0;
+
+    int32_t current_count = 0;
+    int32_t delta_ticks = 0;
+
+    if (Motor == 0) /* MOTOR1 -> TIM2 (32-bit Timer) */
+    {
+        current_count = (int32_t)TIM2->CNT;
+        delta_ticks = current_count - prev_count_m1;
+        prev_count_m1 = current_count;
+    }
+    else /* MOTOR2 -> TIM3 (16-bit Timer) */
+    {
+        int16_t count16 = (int16_t)TIM3->CNT;
+        int16_t prev16  = (int16_t)prev_count_m2;
+
+        delta_ticks = (int32_t)(count16 - prev16);
+        prev_count_m2 = (int32_t)count16;
+    }
+
+    if (delta_ticks < 0) {
+        delta_ticks = -delta_ticks;
+    }
+
+    float total_pulses_per_rev = (float)encoder_ppr * 4.0f;   /* 4x mode */
+
+    float denominator = total_pulses_per_rev * sample_time_ms;
+    if (denominator <= 0.0f) return 0.0f;
+
+    return ((float)delta_ticks * 60000.0f) / denominator;
+}

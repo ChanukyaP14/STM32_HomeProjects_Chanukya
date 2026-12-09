@@ -1,0 +1,4 @@
+../Src/rt_nonfinite.c:28:11:rtIsInf	5
+../Src/rt_nonfinite.c:34:11:rtIsInfF	3
+../Src/rt_nonfinite.c:40:11:rtIsNaN	2
+../Src/rt_nonfinite.c:46:11:rtIsNaNF	2
