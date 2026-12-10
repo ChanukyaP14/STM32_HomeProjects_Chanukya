@@ -119,12 +119,12 @@ int main(void)
 		if ((msCounter / 3000) % 2) 
 		{
 			Motor_SetDir(MOTOR1, MOTOR_FWD);
-			Motor_SetDir(MOTOR2, MOTOR_REV);
+			Motor_SetDir(MOTOR2, MOTOR_FWD);
 		} 
 		else 
 		{
 			Motor_SetDir(MOTOR1, MOTOR_REV);
-			Motor_SetDir(MOTOR2, MOTOR_FWD);
+			Motor_SetDir(MOTOR2, MOTOR_REV);
 		}
 		PeriodicCaller();
 		//snprintf(usart_buf4, sizeof(usart_buf4), "Motor1:	%d, \r\n Motor2:	%d", SimulinkLogic_Robot_Y.Req_M1,SimulinkLogic_Robot_Y.Req_M2);

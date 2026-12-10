@@ -11,6 +11,6 @@ typedef struct
 #define SysTick         ((SysTick_TypeDef *) SYSTICK_BASE)
 
 #define TICKS 180000
-
+extern volatile uint32_t msCounter;
 void OneMs_Interrupt_Init(uint32_t Ticks);
 void Delay_msec(uint32_t ms);

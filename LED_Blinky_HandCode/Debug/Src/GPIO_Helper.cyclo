@@ -4,3 +4,4 @@
 ../Src/GPIO_Helper.c:23:6:Get_Motor_Direction	2
 ../Src/GPIO_Helper.c:35:9:Get_MotorSpeed_RPM	4
 ../Src/GPIO_Helper.c:79:7:Get_MotorSpeed_RPM_F	4
+../Src/GPIO_Helper.c:115:6:Motor_SetDir	5
