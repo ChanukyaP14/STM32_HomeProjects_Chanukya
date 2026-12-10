@@ -115,9 +115,19 @@ int main(void)
 		/* 5. Transmit via USART */
 		USARTx_Write_Str(USART2, usart_buf2);
 		USARTx_Write_Str(USART2, usart_buf3);
-		Delay_msec(1000);
+		Delay_msec(50);
+		if ((msCounter / 3000) % 2) 
+		{
+			Motor_SetDir(MOTOR1, MOTOR_FWD);
+			Motor_SetDir(MOTOR2, MOTOR_REV);
+		} 
+		else 
+		{
+			Motor_SetDir(MOTOR1, MOTOR_REV);
+			Motor_SetDir(MOTOR2, MOTOR_FWD);
+		}
 		PeriodicCaller();
-		snprintf(usart_buf4, sizeof(usart_buf4), "Motor1:	%d, \r\n Motor2:	%d", SimulinkLogic_Robot_Y.Req_M1,SimulinkLogic_Robot_Y.Req_M2);
+		//snprintf(usart_buf4, sizeof(usart_buf4), "Motor1:	%d, \r\n Motor2:	%d", SimulinkLogic_Robot_Y.Req_M1,SimulinkLogic_Robot_Y.Req_M2);
 		USARTx_Write_Str(USART2, "Cycle Complete!\r\n\n\n");
 
 

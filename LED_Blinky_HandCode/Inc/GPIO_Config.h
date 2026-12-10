@@ -41,6 +41,24 @@
 #define PA14 14
 #define PA15 15
 
+/* Macros for individual GPIOC pins*/
+#define PC0 0
+#define PC1 1
+#define PC2 2
+#define PC3 3
+#define PC4 4
+#define PC5 5
+#define PC6 6
+#define PC7 7
+#define PC8 8
+#define PC9 9
+#define PC10 10
+#define PC11 11
+#define PC12 12
+#define PC13 13
+#define PC14 14
+#define PC15 15
+
 /* Macros for GPIO modes*/
 // #define INPUT_MODE 0
 // #define OUTPUT_MODE 1

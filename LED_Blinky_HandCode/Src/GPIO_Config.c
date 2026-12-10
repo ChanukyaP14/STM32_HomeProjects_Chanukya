@@ -162,6 +162,7 @@ void GPIO_Init(void)
     //Enable RCC for GPIOB
     Enable_GPIO_Clock(RCC_GPIOB); 
     Enable_GPIO_Clock(RCC_GPIOA);
+    Enable_GPIO_Clock(RCC_GPIOC);
     
     /* Motor 1: TIM2 -> PA0, PA1 (AF1) */
         GPIO_EncoderSet(GPIOA, PA0, 1);
@@ -191,6 +192,14 @@ void GPIO_Init(void)
     GPIO_DefaultSet(GPIOB,PB13);
     GPIO_DefaultSet(GPIOB,PB14);
     GPIO_DefaultSet(GPIOB,PB15);
+
+    /* L298N direction pins */
+    GPIO_OutputSet(GPIOC, M1_IN1, LOW_SPEED, O_PUSH_PULL);
+    GPIO_OutputSet(GPIOC, M1_IN2, LOW_SPEED, O_PUSH_PULL);
+    GPIO_OutputSet(GPIOC, M2_IN3, LOW_SPEED, O_PUSH_PULL);
+    GPIO_OutputSet(GPIOC, M2_IN4, LOW_SPEED, O_PUSH_PULL);
+
+    GPIOC->BSRR = (1UL << (PC7 + 16UL)) | (1UL << (PC8 + 16UL)) | (1UL << (PC9 + 16UL)) | (1UL << (PC5 + 16UL)); // Making sure all are 0 at init, no garbage values
 
 }
 

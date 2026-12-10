@@ -111,3 +111,16 @@ float Get_MotorSpeed_RPM_F(uint8_t Motor, float sample_time_ms, uint16_t encoder
 
     return ((float)delta_ticks * 60000.0f) / denominator;
 }
+
+void Motor_SetDir(uint8_t Motor, Motor_Dir dir)
+{
+    uint8_t a = (Motor == MOTOR1) ? M1_IN1 : M2_IN3;
+    uint8_t b = (Motor == MOTOR1) ? M1_IN2 : M2_IN4;
+    uint32_t set = 0, clr = 0;
+
+    if      (dir == MOTOR_FWD) { set = (1UL << a); clr = (1UL << b); }
+    else if (dir == MOTOR_REV) { set = (1UL << b); clr = (1UL << a); }
+    else                       { clr = (1UL << a) | (1UL << b); }
+
+    GPIOC->BSRR = set | (clr << 16UL);
+}
