@@ -146,7 +146,14 @@ typedef struct
   volatile uint32_t CNT;      /* Offset: 0x24 - Counter register */
   volatile uint32_t PSC;      /* Offset: 0x28 - Prescaler */
   volatile uint32_t ARR;      /* Offset: 0x2C - Auto-reload register */
-  /* ... Additional registers ... */
+  volatile uint32_t RCR;
+  volatile uint32_t CCR1;
+  volatile uint32_t CCR2;
+  volatile uint32_t CCR3;
+  volatile uint32_t CCR4;
+  volatile uint32_t BDTR;
+  volatile uint32_t DCR;
+  volatile uint32_t DMAR;
 } TIM_TypeDef;
 // /* Dummy variables for GPIO registers*/
 // uint32_t GPIOB_MODER = 0x00;
@@ -184,8 +191,10 @@ void GPIO_DefaultSet(GPIO_TypeDef* GPIOx, uint8_t Pin);
 void GPIO_InputSet(GPIO_TypeDef* GPIOx, uint8_t Pin, GPIO_Speed Speed, GPIO_PullMode Pull);
 void GPIO_SetMode_I2C(GPIO_TypeDef* GPIOx, uint8_t Pin, GPIO_Speed Speed);
 
+void Enable_TIM1();
 void Enable_TIM2();
 void Enable_TIM3();
+void TIM1_Config(void);
 void TIM2_Config(void);
 void TIM3_Config(void);
 

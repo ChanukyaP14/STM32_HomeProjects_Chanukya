@@ -16,7 +16,10 @@ void Enable_TIM3() //Enable TIM3
 {
     RCC->APB1ENR |= (1UL << 1);
 }
-
+void Enable_TIM1() //Enable TIM1
+{
+    RCC->APB2ENR |= (1UL << 0);
+}
 void TIM2_Config(void)
 {
     Enable_TIM2();
@@ -79,6 +82,41 @@ void TIM3_Config(void)
 
     /* 10. Enable Counter (Bit 0 CEN in CR1) */
     TIM3->CR1 |= (1UL << 0);
+}
+
+void TIM1_Config(void)
+{
+    /* 1. Enable Peripheral Clock First */
+    Enable_TIM1();
+
+    /* 2. Disable counter during configuration */
+    TIM1->CR1 &= ~(1UL << 0);
+
+    /* 3. Ensure interrupts are disabled (prevents unhandled IRQ hangs) */
+    TIM1->DIER = 0;
+
+    /* 4. Set SMS[2:0] = 011 (Encoder Mode 3 - 4x resolution) in SMCR (Bits 2:0) */
+    TIM1->SMCR &= ~(7UL << 0);
+    TIM1->SMCR |=  (3UL << 0);
+
+    /* 5. Set CC1S[1:0] = 01 (Bits 1:0) and CC2S[1:0] = 01 (Bits 9:8) in CCMR1 */
+    TIM1->CCMR1 &= ~((3UL << 0) | (3UL << 8));
+    TIM1->CCMR1 |=  ((1UL << 0) | (1UL << 8));
+
+    /* 6. Clear Polarity bits in CCER for CH1 (bits 1, 3) and CH2 (bits 5, 7) */
+    TIM1->CCER &= ~((1UL << 1) | (1UL << 3) | (1UL << 5) | (1UL << 7));
+
+    /* 7. Prescaler to 0 (No clock division) */
+    TIM1->PSC = 0;
+
+    /* 8. Set Auto-Reload Register to 16-bit Maximum Value (65535) */
+    TIM1->ARR = 0xFFFF;
+
+    /* 9. Reset Counter Value */
+    TIM1->CNT = 0;
+
+    /* 10. Enable Counter (Bit 0 CEN in CR1) */
+    TIM1->CR1 |= (1UL << 0);
 }
 void GPIO_EncoderSet(GPIO_TypeDef* GPIOx, uint8_t Pin, uint8_t AF_Num)
 {
@@ -170,11 +208,12 @@ void GPIO_Init(void)
         GPIO_EncoderSet(GPIOA, PA1, 1);
         TIM2_Config();
 
-        /* Motor 2: TIM3 -> PA6, PA7 (AF2) */
+    /* Motor 2: TIM3 -> PA6, PA7 (AF2) */
         GPIO_EncoderSet(GPIOA, PA6, 2);
         GPIO_EncoderSet(GPIOA, PA7, 2);
         TIM3_Config();
-    
+
+    TIM1_Config(); //Enable TIM1
     //Rest all GPIOB pins as default setting
     GPIO_DefaultSet(GPIOB,PB0);
     GPIO_DefaultSet(GPIOB,PB1);
