@@ -131,7 +131,7 @@ void TIM1_Config(void)
 
     TIM1->BDTR &= ~(1UL << 15);
     TIM1->BDTR |=  (1UL << 15);     // Setting MOE
-    /* 9. Reset Counter Value */
+    /* 9. Reset Counter Value */ 
     TIM1->EGR |= (1UL << 0);   // UG
     /* 10. Enable Counter (Bit 0 CEN in CR1) */
     TIM1->CR1 |= (1UL << 0);
@@ -149,6 +149,20 @@ void GPIO_EncoderSet(GPIO_TypeDef* GPIOx, uint8_t Pin, uint8_t AF_Num)
 
     GPIOx->AFR[afr_index] &= ~(15UL << afr_shift);
     GPIOx->AFR[afr_index] |=  ((uint32_t)AF_Num << afr_shift);
+}
+
+void GPIO_PWMSet(GPIO_TypeDef* GPIOx, uint8_t Pin, uint8_t AF_Num)
+{
+    GPIOx->MODER &= ~(3UL << (2 * Pin));
+    GPIOx->MODER |= (AF_MODE << (2 * Pin));
+
+    GPIOx->OSPEEDER &= ~(3UL << (2 * Pin));
+    GPIOx->OSPEEDER |= (FAST_SPEED << (2 * Pin));
+
+    GPIOx->PUPDR &= ~(3UL << (2 * Pin));          /* no pull */
+
+    GPIOx->AFR[Pin / 8] &= ~(15UL << ((Pin % 8) * 4));
+    GPIOx->AFR[Pin / 8] |=  ((uint32_t)AF_Num << ((Pin % 8) * 4));
 }
 
 void GPIO_OutputSet(GPIO_TypeDef* GPIOx, uint8_t Pin,  GPIO_Speed Speed, GPIO_OutputType Type)
@@ -231,7 +245,10 @@ void GPIO_Init(void)
         GPIO_EncoderSet(GPIOA, PA7, 2);
         TIM3_Config();
 
+
     TIM1_Config(); //Enable TIM1
+    GPIO_PWMSet(GPIOA, PA8, 1); 
+    GPIO_PWMSet(GPIOA, PA9, 1);
     //Rest all GPIOB pins as default setting
     GPIO_DefaultSet(GPIOB,PB0);
     GPIO_DefaultSet(GPIOB,PB1);
