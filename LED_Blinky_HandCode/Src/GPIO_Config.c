@@ -97,14 +97,25 @@ void TIM1_Config(void)
 
     /* 4. Set SMS[2:0] = 011 (Encoder Mode 3 - 4x resolution) in SMCR (Bits 2:0) */
     TIM1->SMCR &= ~(7UL << 0);
-    TIM1->SMCR |=  (3UL << 0);
+    //TIM1->SMCR |=  (3UL << 0);
 
     /* 5. Set CC1S[1:0] = 01 (Bits 1:0) and CC2S[1:0] = 01 (Bits 9:8) in CCMR1 */
-    TIM1->CCMR1 &= ~((3UL << 0) | (3UL << 8));
-    TIM1->CCMR1 |=  ((1UL << 0) | (1UL << 8));
+    //TIM1->CCMR1 &= ~((3UL << 0) | (3UL << 8));
+    //TIM1->CCMR1 |=  ((1UL << 0) | (1UL << 8));
+    TIM1->CCMR1 &= ~(3UL << 0) // CC1S to output
+    TIM1->CCMR1 &= ~(3UL << 8) // CC2S to output
+    TIM1->CCMR1 &= ~(7UL << 4)
+    TIM1->CCMR1 |=  (6UL << 4) // OC1M to PWM Mode 1
+    TIM1->CCMR1 &= ~(7UL << 12)
+    TIM1->CCMR1 |=  (6UL << 12) // OC2M to PWM Mode 1
+    TIM1->CCMR1 &= ~(1UL << 3)
+    TIM1->CCMR1 |=  (1UL << 3) // OC1PE set
+    TIM1->CCMR1 &= ~(1UL << 11)
+    TIM1->CCMR1 |=  (1UL << 11) // OC2PE set
 
     /* 6. Clear Polarity bits in CCER for CH1 (bits 1, 3) and CH2 (bits 5, 7) */
     TIM1->CCER &= ~((1UL << 1) | (1UL << 3) | (1UL << 5) | (1UL << 7));
+    TIM1->CCER |= ((1UL << 0) | (1UL << 4));    // Setting CC1E and CC2E 
 
     /* 7. Prescaler to 0 (No clock division) */
     TIM1->PSC = 0;
@@ -112,6 +123,14 @@ void TIM1_Config(void)
     /* 8. Set Auto-Reload Register to 16-bit Maximum Value (65535) */
     TIM1->ARR = 0xFFFF;
 
+    TIM1->CCR1 = 0UL;
+    TIM1->CCR2 = 0UL;
+
+    TIM1->CR1 &= ~(1UL << 7);
+    TIM1->CR1 |=  (1UL << 7);       // Setting ARPE
+
+    TIM1->BDTR &= ~(1UL << 15);
+    TIM1->BDTR |=  (1UL << 15);     // Setting MOE
     /* 9. Reset Counter Value */
     TIM1->CNT = 0;
 
