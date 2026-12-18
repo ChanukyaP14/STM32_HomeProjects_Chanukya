@@ -146,6 +146,31 @@ typedef struct
   volatile uint32_t CNT;      /* Offset: 0x24 - Counter register */
   volatile uint32_t PSC;      /* Offset: 0x28 - Prescaler */
   volatile uint32_t ARR;      /* Offset: 0x2C - Auto-reload register */
+  uint32_t          RESERVED0; /* 0x30 */
+  volatile uint32_t CCR1;      /* 0x34 */
+  volatile uint32_t CCR2;      /* 0x38 */
+  volatile uint32_t CCR3;      /* 0x3C */
+  volatile uint32_t CCR4;      /* 0x40 */
+  uint32_t          RESERVED1; /* 0x44 */
+  volatile uint32_t DCR;       /* 0x48 */
+  volatile uint32_t DMAR;      /* 0x4C */
+  volatile uint32_t OR;        /* 0x50, TIM2 only */
+} TIM_TypeDef;
+
+typedef struct
+{
+  volatile uint32_t CR1;      /* Offset: 0x00 - Control register 1 */
+  volatile uint32_t CR2;      /* Offset: 0x04 - Control register 2 */
+  volatile uint32_t SMCR;     /* Offset: 0x08 - Slave mode control register */
+  volatile uint32_t DIER;     /* Offset: 0x0C - DMA/Interrupt enable register */
+  volatile uint32_t SR;       /* Offset: 0x10 - Status register */
+  volatile uint32_t EGR;      /* Offset: 0x14 - Event generation register */
+  volatile uint32_t CCMR1;    /* Offset: 0x18 - Capture/compare mode register 1 */
+  volatile uint32_t CCMR2;    /* Offset: 0x1C - Capture/compare mode register 2 */
+  volatile uint32_t CCER;     /* Offset: 0x20 - Capture/compare enable register */
+  volatile uint32_t CNT;      /* Offset: 0x24 - Counter register */
+  volatile uint32_t PSC;      /* Offset: 0x28 - Prescaler */
+  volatile uint32_t ARR;      /* Offset: 0x2C - Auto-reload register */
   volatile uint32_t RCR;
   volatile uint32_t CCR1;
   volatile uint32_t CCR2;
@@ -154,7 +179,7 @@ typedef struct
   volatile uint32_t BDTR;
   volatile uint32_t DCR;
   volatile uint32_t DMAR;
-} TIM_TypeDef;
+} TIM1_TypeDef;
 // /* Dummy variables for GPIO registers*/
 // uint32_t GPIOB_MODER = 0x00;
 // uint32_t GPIOB_OTYPER = 0x00;
