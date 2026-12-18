@@ -121,7 +121,7 @@ void TIM1_Config(void)
     TIM1->PSC = 0;
 
     /* 8. Set Auto-Reload Register to 16-bit Maximum Value (65535) */
-    TIM1->ARR = 0xFFFF;
+    TIM1->ARR = 17999;
 
     TIM1->CCR1 = 0UL;
     TIM1->CCR2 = 0UL;
@@ -132,7 +132,6 @@ void TIM1_Config(void)
     TIM1->BDTR &= ~(1UL << 15);
     TIM1->BDTR |=  (1UL << 15);     // Setting MOE
     /* 9. Reset Counter Value */
-    TIM1->CNT = 0;
     TIM1->EGR |= (1UL << 0);   // UG
     /* 10. Enable Counter (Bit 0 CEN in CR1) */
     TIM1->CR1 |= (1UL << 0);
