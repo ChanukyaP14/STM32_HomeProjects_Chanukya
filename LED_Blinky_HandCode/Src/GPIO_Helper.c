@@ -124,3 +124,30 @@ void Motor_SetDir(uint8_t Motor, Motor_Dir dir)
 
     GPIOC->BSRR = set | (clr << 16UL);
 }
+
+/* Plain 0-100% duty on TIM1: CH1 (PA8, ENA) for motor 1, CH2 (PA9, ENB) for motor 2 */
+void Motor_SetDuty(uint8_t Motor, uint8_t percent)
+{
+    if (percent > 100U) percent = 100U;                 /* clamp */
+
+    uint32_t ccr = ((uint32_t)percent * (TIM1->ARR + 1UL)) / 100UL;
+
+    if (Motor == MOTOR1) TIM1->CCR1 = ccr;
+    else                 TIM1->CCR2 = ccr;
+}
+
+#define MOTOR_MIN_DUTY_PCT  38U   /* ~7000/18000 working floor, retune after floor tests */
+
+/* cmd: 0.0 to 1.0 from the controller. 0 stays off, anything above jumps past the deadband */
+void Motor_SetCommand(uint8_t Motor, float cmd)
+{
+    if (cmd <= 0.0f)
+    {
+        Motor_SetDuty(Motor, 0U);
+        return;
+    }
+    if (cmd > 1.0f) cmd = 1.0f;
+
+    float duty = (float)MOTOR_MIN_DUTY_PCT + (100.0f - (float)MOTOR_MIN_DUTY_PCT) * cmd;
+    Motor_SetDuty(Motor, (uint8_t)(duty + 0.5f));
+}
