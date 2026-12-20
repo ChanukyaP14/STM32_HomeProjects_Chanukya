@@ -38,8 +38,8 @@ int main(void)
 	GPIO_Init();				 // Initialise GPIOs
 
 
-	TIM1->CCR1 = 15000;   /* 50% */
-	TIM1->CCR2 = 3000;
+	TIM1->CCR1 = 6000;   /* 50% */
+	TIM1->CCR2 = 6000;
 	
 	
 	Comm_Init();				 // Initialise comms
