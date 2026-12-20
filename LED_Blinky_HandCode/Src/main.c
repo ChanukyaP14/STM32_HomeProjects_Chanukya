@@ -36,6 +36,12 @@ int main(void)
 	RCC_Init();					 // Initialie clock and configure system clock
 	OneMs_Interrupt_Init(TICKS); // 1 ms interrupt
 	GPIO_Init();				 // Initialise GPIOs
+
+
+	TIM1->CCR1 = 15000;   /* 50% */
+	TIM1->CCR2 = 3000;
+	
+	
 	Comm_Init();				 // Initialise comms
 	USARTx_Write_Str(USART2, "\r\n--- Shuru ho gya haiii ---\r\n");
 	Enable_I2C1();
