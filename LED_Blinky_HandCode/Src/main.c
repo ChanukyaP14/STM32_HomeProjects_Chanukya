@@ -86,29 +86,29 @@ int main(void)
 		SpeedLastRead  = now;
 		/* 2. Read Motor 1 */
 		uint8_t directionA = Get_Motor_Direction(MOTOR1);
-		float speedA_f = Get_MotorSpeed_RPM_F(MOTOR1, dt_ms, MOTOR_PPR)* 2.0f * PI_F * WHEEL_RADIUS_F / (60.0f * GEAR_RATIO); /* GEAR_RATIO as 150.0f */					  /* mm/s */
+		float speedA_f = Get_MotorSpeed_RPM_F(MOTOR1, dt_ms, MOTOR_PPR)* 2.0f * PI_F * WHEEL_RADIUS_F / (60.0f * GEAR_RATIO * 1000); /* GEAR_RATIO as 150.0f */					  /* mm/s */
 
 		/* 3. Read Motor 2 */
 		uint8_t directionB = Get_Motor_Direction(MOTOR2);
-		float speedB_f = Get_MotorSpeed_RPM_F(MOTOR2, dt_ms, MOTOR_PPR)* 2.0f * PI_F * WHEEL_RADIUS_F / (60.0f * GEAR_RATIO);
+		float speedB_f = Get_MotorSpeed_RPM_F(MOTOR2, dt_ms, MOTOR_PPR)* 2.0f * PI_F * WHEEL_RADIUS_F / (60.0f * GEAR_RATIO * 1000);
 
 		/* 4. Format Output Buffers */
 		if (directionA == 0)
 		{
-			snprintf(usart_buf2, sizeof(usart_buf2), "DirectionA: Reverse, SpeedA_f %.2f RPM\r\n", speedA_f);
+			snprintf(usart_buf2, sizeof(usart_buf2), "DirectionA: Reverse, SpeedA_f %.2f m/s\r\n", speedA_f);
 		}
 		else
 		{
-			snprintf(usart_buf2, sizeof(usart_buf2), "DirectionA: Forward, SpeedA_f %.2f RPM\r\n", speedA_f);
+			snprintf(usart_buf2, sizeof(usart_buf2), "DirectionA: Forward, SpeedA_f %.2f m/s\r\n", speedA_f);
 		}
 
 		if (directionB == 0)
 		{
-			snprintf(usart_buf3, sizeof(usart_buf3), "DirectionB: Forward, SpeedB_f %.2f RPM\r\n", speedB_f);
+			snprintf(usart_buf3, sizeof(usart_buf3), "DirectionB: Forward, SpeedB_f %.2f m/s\r\n", speedB_f);
 		}
 		else
 		{
-			snprintf(usart_buf3, sizeof(usart_buf3), "DirectionB: Reverse, SpeedB_f %.2f RPM\r\n",speedB_f);
+			snprintf(usart_buf3, sizeof(usart_buf3), "DirectionB: Reverse, SpeedB_f %.2f m/s\r\n",speedB_f);
 		}
 
 		/* 5. Transmit via USART */
