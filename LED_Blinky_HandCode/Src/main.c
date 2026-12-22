@@ -14,6 +14,7 @@
 #define PI_F 3.14159265f
 #define WHEEL_RADIUS_F 17.0f
 
+static uint32_T SimulinkLogic_LastRun = msCounter;
 // Dummy boot entry point the startup script is searching for
 void SystemInit(void)
 {
@@ -125,7 +126,7 @@ int main(void)
 			Motor_SetDir(MOTOR1, MOTOR_REV);
 			Motor_SetDir(MOTOR2, MOTOR_REV);
 		}
-		PeriodicCaller();
+		if((msCounter - SimulinkLogic_LastRun) > MODEL_TS_ms) PeriodicCaller();
 		// snprintf(usart_buf4, sizeof(usart_buf4), "Motor1:	%d, \r\n Motor2:	%d", SimulinkLogic_Robot_Y.Req_M1,SimulinkLogic_Robot_Y.Req_M2);
 		USARTx_Write_Str(USART2, "Cycle Complete!\r\n\n\n");
 	}

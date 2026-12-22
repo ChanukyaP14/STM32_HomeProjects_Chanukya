@@ -16,6 +16,7 @@
 #include "SimulinkLogic_Robot.h"
 #include <math.h>
 #include "rtwtypes.h"
+#include "SysTick_Config.h"
 
 /* Exported data definition */
 
