@@ -60,6 +60,8 @@ int main(void)
 	}
 	/* Loop function - Do whatever you want yo!*/
 	uint32_t SimulinkLogic_LastRun = msCounter;   /* inside main, just before while(1) */
+	/* before while(1), next to SimulinkLogic_LastRun */
+	uint32_t SpeedLastRead = msCounter;
 
 	while (1)
 	{
@@ -80,18 +82,21 @@ int main(void)
 
 		/* 1. ACTUAL 10ms DELAY to let encoder pulses accumulate in hardware counters */
 		Delay_msec(10);
-
+		/* inside the loop, right before reading motor 1 (after the Delay_msec(10)) */
+		uint32_t now   = msCounter;
+		uint32_t dt_ms = now - SpeedLastRead;
+		SpeedLastRead  = now;
 		/* 2. Read Motor 1 */
 		uint8_t directionA = Get_Motor_Direction(MOTOR1);
-		int32_t speed_rpmA = Get_MotorSpeed_RPM(MOTOR1, msCounter - SimulinkLogic_LastRun, motor_ppr) / GEAR_RATIO;
-		float rpmA_f = Get_MotorSpeed_RPM_F(MOTOR1, msCounter - SimulinkLogic_LastRun, motor_ppr) / GEAR_RATIO; /* GEAR_RATIO as 150.0f */
+		int32_t speed_rpmA = Get_MotorSpeed_RPM(MOTOR1, msCounter - SimulinkLogic_LastRundt_ms, motor_ppr) / GEAR_RATIO;
+		float rpmA_f = Get_MotorSpeed_RPM_F(MOTOR1, dt_ms, motor_ppr) / GEAR_RATIO; /* GEAR_RATIO as 150.0f */
 		float speedA_f = rpmA_f * 2.0f * PI_F * WHEEL_RADIUS_F / 60.0f;						  /* mm/s */
 		int32_t speedA_int = (int32_t)(((int64_t)speed_rpmA * 2LL * PI * WHEEL_RADIUS) / 600000LL);
 
 		/* 3. Read Motor 2 */
 		uint8_t directionB = Get_Motor_Direction(MOTOR2);
-		int32_t speed_rpmB = Get_MotorSpeed_RPM(MOTOR2, msCounter - SimulinkLogic_LastRun, motor_ppr) / GEAR_RATIO;
-		float rpmB_f = Get_MotorSpeed_RPM_F(MOTOR2, msCounter - SimulinkLogic_LastRun, motor_ppr) / GEAR_RATIO;
+		int32_t speed_rpmB = Get_MotorSpeed_RPM(MOTOR2, dt_ms, motor_ppr) / GEAR_RATIO;
+		float rpmB_f = Get_MotorSpeed_RPM_F(MOTOR2, dt_ms, motor_ppr) / GEAR_RATIO;
 		float speedB_f = rpmB_f * 2.0f * PI_F * WHEEL_RADIUS_F / 60.0f; /* mm/s */
 		int32_t speedB_int = (int32_t)(((int64_t)speed_rpmB * 2LL * PI * WHEEL_RADIUS) / 600000LL);
 
