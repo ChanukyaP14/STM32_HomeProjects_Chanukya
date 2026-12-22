@@ -39,9 +39,6 @@ const real32_T LowPass_TimeConst = 1.0F;/* Referenced by: '<S7>/Time constant' *
 #define PI_F       3.14159265F
 
 const real32_T Theta = THETA_DEG * (PI_F / 180.0F);   /* = 0.5236 rad */           /* Referenced by: '<S1>/Constant' */
-#define MODEL_TS_F  0.1F      /* sample time, float lines */
-#define MODEL_TS_D  0.1       /* sample time, double lines */
-
 /* Block signals (default storage) */
 B_SimulinkLogic_Robot_T SimulinkLogic_Robot_B;
 
@@ -283,7 +280,7 @@ void PeriodicCaller(void)               /* Explicit Task: PeriodicCaller */
   /* Update for DiscreteIntegrator: '<S1>/Discrete-Time Integrator2' incorporates:
    *  Switch: '<S1>/Switch'
    */
-  SimulinkLogic_Robot_DW.DiscreteTimeIntegrator2_DSTATE += MODEL_TS_D * rtb_Add2;;
+  SimulinkLogic_Robot_DW.DiscreteTimeIntegrator2_DSTATE += MODEL_TS_D * rtb_Add2;
 
   /* End of Outputs for RootInportFunctionCallGenerator generated from: '<Root>/PeriodicCaller' */
 }
