@@ -83,15 +83,15 @@ int main(void)
 
 		/* 2. Read Motor 1 */
 		uint8_t directionA = Get_Motor_Direction(MOTOR1);
-		int32_t speed_rpmA = Get_MotorSpeed_RPM(MOTOR1, sample_interval, motor_ppr) / GEAR_RATIO;
-		float rpmA_f = Get_MotorSpeed_RPM_F(MOTOR1, sample_interval, motor_ppr) / GEAR_RATIO; /* GEAR_RATIO as 150.0f */
+		int32_t speed_rpmA = Get_MotorSpeed_RPM(MOTOR1, msCounter - SimulinkLogic_LastRun, motor_ppr) / GEAR_RATIO;
+		float rpmA_f = Get_MotorSpeed_RPM_F(MOTOR1, msCounter - SimulinkLogic_LastRun, motor_ppr) / GEAR_RATIO; /* GEAR_RATIO as 150.0f */
 		float speedA_f = rpmA_f * 2.0f * PI_F * WHEEL_RADIUS_F / 60.0f;						  /* mm/s */
 		int32_t speedA_int = (int32_t)(((int64_t)speed_rpmA * 2LL * PI * WHEEL_RADIUS) / 600000LL);
 
 		/* 3. Read Motor 2 */
 		uint8_t directionB = Get_Motor_Direction(MOTOR2);
-		int32_t speed_rpmB = Get_MotorSpeed_RPM(MOTOR2, sample_interval, motor_ppr) / GEAR_RATIO;
-		float rpmB_f = Get_MotorSpeed_RPM_F(MOTOR2, sample_interval, motor_ppr) / GEAR_RATIO;
+		int32_t speed_rpmB = Get_MotorSpeed_RPM(MOTOR2, msCounter - SimulinkLogic_LastRun, motor_ppr) / GEAR_RATIO;
+		float rpmB_f = Get_MotorSpeed_RPM_F(MOTOR2, msCounter - SimulinkLogic_LastRun, motor_ppr) / GEAR_RATIO;
 		float speedB_f = rpmB_f * 2.0f * PI_F * WHEEL_RADIUS_F / 60.0f; /* mm/s */
 		int32_t speedB_int = (int32_t)(((int64_t)speed_rpmB * 2LL * PI * WHEEL_RADIUS) / 600000LL);
 
