@@ -35,7 +35,12 @@ const real32_T Kp = 1.0F;                /* Referenced by:
                                            */
 const real32_T LowPass_Gain = 1.0F;     /* Referenced by: '<S6>/K' */
 const real32_T LowPass_TimeConst = 1.0F;/* Referenced by: '<S7>/Time constant' */
-const real32_T Theta = 30.0F;            /* Referenced by: '<S1>/Constant' */
+#define THETA_DEG  30.0F
+#define PI_F       3.14159265F
+
+const real32_T Theta = THETA_DEG * (PI_F / 180.0F);   /* = 0.5236 rad */           /* Referenced by: '<S1>/Constant' */
+#define MODEL_TS_F  0.1F      /* sample time, float lines */
+#define MODEL_TS_D  0.1       /* sample time, double lines */
 
 /* Block signals (default storage) */
 B_SimulinkLogic_Robot_T SimulinkLogic_Robot_B;
@@ -114,7 +119,7 @@ void PeriodicCaller(void)               /* Explicit Task: PeriodicCaller */
    * About '<S5>/TSamp':
    *  y = u * K where K = 1 / ( w * Ts )
    */
-  rtb_TSamp = rtb_DiscreteTimeIntegrator2 * 1000.0;
+  rtb_TSamp = rtb_DiscreteTimeIntegrator2 * (1.0 / MODEL_TS_D);
 
   /* Sum: '<S1>/Add5' incorporates:
    *  DiscreteIntegrator: '<S1>/Discrete-Time Integrator3'
@@ -162,7 +167,7 @@ void PeriodicCaller(void)               /* Explicit Task: PeriodicCaller */
    * About '<S4>/TSamp':
    *  y = u * K where K = 1 / ( w * Ts )
    */
-  rtb_TSamp_d = rtb_Add2 * 1000.0;
+  rtb_TSamp_d = rtb_Add2 * (1.0 / MODEL_TS_D);
 
   /* Sum: '<S1>/Add3' incorporates:
    *  DiscreteIntegrator: '<S1>/Discrete-Time Integrator2'
@@ -214,7 +219,7 @@ void PeriodicCaller(void)               /* Explicit Task: PeriodicCaller */
    */
   SimulinkLogic_Robot_DW.DiscreteTimeIntegrator1_DSTATE += (cosf(Theta) *
     SimulinkLogic_Robot_U.In_Accel_Z - SimulinkLogic_Robot_U.In_Accel_Y * sinf
-    (Theta)) * 0.001F;
+    *(Theta)) * MODEL_TS_F; 
 
   /* Update for DiscreteIntegrator: '<S13>/Integrator' incorporates:
    *  Fcn: '<S7>/Avoid Divide by Zero'
@@ -224,7 +229,7 @@ void PeriodicCaller(void)               /* Explicit Task: PeriodicCaller */
   SimulinkLogic_Robot_DW.Integrator_IC_LOADING = 0U;
   SimulinkLogic_Robot_DW.Integrator_DSTATE += 1.0F / ((real32_T)(rtb_Max == 0.0F)
     * 2.22044605e-16F + rtb_Max) * (rtb_K -
-    SimulinkLogic_Robot_DW.Integrator_DSTATE) * 0.001F;
+    SimulinkLogic_Robot_DW.Integrator_DSTATE) * MODEL_TS_F;
   SimulinkLogic_Robot_DW.Integrator_PrevResetState = (int8_T)rtb_LogicalOperator;
 
   /* Update for UnitDelay: '<S5>/UD'
@@ -251,7 +256,7 @@ void PeriodicCaller(void)               /* Explicit Task: PeriodicCaller */
   /* Update for DiscreteIntegrator: '<S1>/Discrete-Time Integrator3' incorporates:
    *  Switch: '<S1>/Switch1'
    */
-  SimulinkLogic_Robot_DW.DiscreteTimeIntegrator3_DSTATE += 0.001 *
+  SimulinkLogic_Robot_DW.DiscreteTimeIntegrator3_DSTATE += MODEL_TS_D *
     rtb_DiscreteTimeIntegrator2;
 
   /* Update for UnitDelay: '<S4>/UD'
@@ -278,7 +283,7 @@ void PeriodicCaller(void)               /* Explicit Task: PeriodicCaller */
   /* Update for DiscreteIntegrator: '<S1>/Discrete-Time Integrator2' incorporates:
    *  Switch: '<S1>/Switch'
    */
-  SimulinkLogic_Robot_DW.DiscreteTimeIntegrator2_DSTATE += 0.001 * rtb_Add2;
+  SimulinkLogic_Robot_DW.DiscreteTimeIntegrator2_DSTATE += MODEL_TS_D * rtb_Add2;;
 
   /* End of Outputs for RootInportFunctionCallGenerator generated from: '<Root>/PeriodicCaller' */
 }
@@ -291,7 +296,7 @@ void SimulinkLogic_Robot_initialize(void)
    */
 
   /* Start for Probe: '<S7>/Probe' */
-  SimulinkLogic_Robot_B.Probe[0] = 0.001F;
+  SimulinkLogic_Robot_B.Probe[0] = MODEL_TS_F;
   SimulinkLogic_Robot_B.Probe[1] = 0.0F;
 
   /* InitializeConditions for DiscreteIntegrator: '<S13>/Integrator' */

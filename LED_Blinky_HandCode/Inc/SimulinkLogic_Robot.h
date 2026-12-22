@@ -33,6 +33,8 @@
 #define rtmSetErrorStatus(rtm, val)   ((rtm)->errorStatus = (val))
 #endif
 
+#define MODEL_TS_ms 100
+
 /* Block signals (default storage) */
 typedef struct {
   real32_T Probe[2];                  /* '<S7>/Probe' */
