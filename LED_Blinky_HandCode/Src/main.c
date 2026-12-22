@@ -11,7 +11,7 @@
 #define WHEEL_RADIUS 17
 #define G_ACC 16384
 #define ACCEL_MS2_PER_LSB  (9.80665f / 16384.0f)   /* ±2 g range: 16384 counts = 1 g */
-#define MOTOR_PPR 11;		 /* 11 PPR encoder */
+#define MOTOR_PPR 11		 /* 11 PPR encoder */
 #define PI_F 3.14159265f
 #define WHEEL_RADIUS_F 17.0f
 
@@ -86,11 +86,11 @@ int main(void)
 		SpeedLastRead  = now;
 		/* 2. Read Motor 1 */
 		uint8_t directionA = Get_Motor_Direction(MOTOR1);
-		float speedA_f = Get_MotorSpeed_RPM_F(MOTOR1, dt_ms, motor_ppr)* 2.0f * PI_F * WHEEL_RADIUS_F / (60.0f * GEAR_RATIO); /* GEAR_RATIO as 150.0f */					  /* mm/s */
+		float speedA_f = Get_MotorSpeed_RPM_F(MOTOR1, dt_ms, MOTOR_PPR)* 2.0f * PI_F * WHEEL_RADIUS_F / (60.0f * GEAR_RATIO); /* GEAR_RATIO as 150.0f */					  /* mm/s */
 
 		/* 3. Read Motor 2 */
 		uint8_t directionB = Get_Motor_Direction(MOTOR2);
-		float speedB_f = Get_MotorSpeed_RPM_F(MOTOR2, dt_ms, motor_ppr)* 2.0f * PI_F * WHEEL_RADIUS_F / (60.0f * GEAR_RATIO);
+		float speedB_f = Get_MotorSpeed_RPM_F(MOTOR2, dt_ms, MOTOR_PPR)* 2.0f * PI_F * WHEEL_RADIUS_F / (60.0f * GEAR_RATIO);
 
 		/* 4. Format Output Buffers */
 		if (directionA == 0)
