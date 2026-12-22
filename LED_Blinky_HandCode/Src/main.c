@@ -11,7 +11,7 @@
 #define WHEEL_RADIUS 17
 #define G_ACC 16384
 #define ACCEL_MS2_PER_LSB  (9.80665f / 16384.0f)   /* ±2 g range: 16384 counts = 1 g */
-
+#define MOTOR_PPR 11;		 /* 11 PPR encoder */
 #define PI_F 3.14159265f
 #define WHEEL_RADIUS_F 17.0f
 
@@ -77,8 +77,6 @@ int main(void)
 			snprintf(usart_buf1, sizeof(usart_buf1), "ACCEL -> X: %d | Y: %d | Z: %d\r\n", accel_data.x, accel_data.y, accel_data.z);
 			USARTx_Write_Str(USART2, usart_buf1);
 		}
-		const uint16_t sample_interval = 10; /* 10 milliseconds */
-		const uint16_t motor_ppr = 11;		 /* 11 PPR encoder */
 
 		/* 1. ACTUAL 10ms DELAY to let encoder pulses accumulate in hardware counters */
 		Delay_msec(10);
@@ -88,35 +86,29 @@ int main(void)
 		SpeedLastRead  = now;
 		/* 2. Read Motor 1 */
 		uint8_t directionA = Get_Motor_Direction(MOTOR1);
-		int32_t speed_rpmA = Get_MotorSpeed_RPM(MOTOR1, dt_ms, motor_ppr) / GEAR_RATIO;
-		float rpmA_f = Get_MotorSpeed_RPM_F(MOTOR1, dt_ms, motor_ppr) / GEAR_RATIO; /* GEAR_RATIO as 150.0f */
-		float speedA_f = rpmA_f * 2.0f * PI_F * WHEEL_RADIUS_F / 60.0f;						  /* mm/s */
-		int32_t speedA_int = (int32_t)(((int64_t)speed_rpmA * 2LL * PI * WHEEL_RADIUS) / 600000LL);
+		float speedA_f = Get_MotorSpeed_RPM_F(MOTOR1, dt_ms, motor_ppr)* 2.0f * PI_F * WHEEL_RADIUS_F / (60.0f * GEAR_RATIO); /* GEAR_RATIO as 150.0f */					  /* mm/s */
 
 		/* 3. Read Motor 2 */
 		uint8_t directionB = Get_Motor_Direction(MOTOR2);
-		int32_t speed_rpmB = Get_MotorSpeed_RPM(MOTOR2, dt_ms, motor_ppr) / GEAR_RATIO;
-		float rpmB_f = Get_MotorSpeed_RPM_F(MOTOR2, dt_ms, motor_ppr) / GEAR_RATIO;
-		float speedB_f = rpmB_f * 2.0f * PI_F * WHEEL_RADIUS_F / 60.0f; /* mm/s */
-		int32_t speedB_int = (int32_t)(((int64_t)speed_rpmB * 2LL * PI * WHEEL_RADIUS) / 600000LL);
+		float speedB_f = Get_MotorSpeed_RPM_F(MOTOR2, dt_ms, motor_ppr)* 2.0f * PI_F * WHEEL_RADIUS_F / (60.0f * GEAR_RATIO);
 
 		/* 4. Format Output Buffers */
 		if (directionA == 0)
 		{
-			snprintf(usart_buf2, sizeof(usart_buf2), "DirectionA: Reverse, SpeedA_int %ld RPM, SpeedA_f %.2f RPM\r\n", speedA_int, speedA_f);
+			snprintf(usart_buf2, sizeof(usart_buf2), "DirectionA: Reverse, SpeedA_f %.2f RPM\r\n", speedA_f);
 		}
 		else
 		{
-			snprintf(usart_buf2, sizeof(usart_buf2), "DirectionA: Forward, SpeedA_int %ld RPM, SpeedA_f %.2f RPM\r\n", speedA_int, speedA_f);
+			snprintf(usart_buf2, sizeof(usart_buf2), "DirectionA: Forward, SpeedA_f %.2f RPM\r\n", speedA_f);
 		}
 
 		if (directionB == 0)
 		{
-			snprintf(usart_buf3, sizeof(usart_buf3), "DirectionB: Forward, SpeedB_int %ld RPM, SpeedB_f %.2f RPM\r\n", speedB_int, speedB_f);
+			snprintf(usart_buf3, sizeof(usart_buf3), "DirectionB: Forward, SpeedB_f %.2f RPM\r\n", speedB_f);
 		}
 		else
 		{
-			snprintf(usart_buf3, sizeof(usart_buf3), "DirectionB: Reverse, SpeedB_int %ld RPM, SpeedB_f %.2f RPM\r\n", speedB_int, speedB_f);
+			snprintf(usart_buf3, sizeof(usart_buf3), "DirectionB: Reverse, SpeedB_f %.2f RPM\r\n",speedB_f);
 		}
 
 		/* 5. Transmit via USART */
