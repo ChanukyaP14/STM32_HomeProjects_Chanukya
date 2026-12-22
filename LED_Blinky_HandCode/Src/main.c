@@ -62,7 +62,8 @@ int main(void)
 	uint32_t SimulinkLogic_LastRun = msCounter;   /* inside main, just before while(1) */
 	/* before while(1), next to SimulinkLogic_LastRun */
 	uint32_t SpeedLastRead = msCounter;
-
+	Motor_SetDir(MOTOR1, MOTOR_FWD);
+	Motor_SetDir(MOTOR2, MOTOR_FWD);
 	while (1)
 	{
 		USARTx_Write_Str(USART2, "\r\n--- Wapas aaya hu bhai ---\r\n");
@@ -115,7 +116,7 @@ int main(void)
 		USARTx_Write_Str(USART2, usart_buf2);
 		USARTx_Write_Str(USART2, usart_buf3);
 		Delay_msec(50);
-		
+
 		if((msCounter - SimulinkLogic_LastRun) >= MODEL_TS_ms) 
 		{	
 			SimulinkLogic_Robot_U.Enc_M1 = speedA_f;
