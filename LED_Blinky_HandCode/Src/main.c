@@ -14,7 +14,6 @@
 #define PI_F 3.14159265f
 #define WHEEL_RADIUS_F 17.0f
 
-static uint32_T SimulinkLogic_LastRun = msCounter;
 // Dummy boot entry point the startup script is searching for
 void SystemInit(void)
 {
@@ -59,6 +58,8 @@ int main(void)
 		USARTx_Write_Str(USART2, "MPU6050 Communication Failed!\r\n");
 	}
 	/* Loop function - Do whatever you want yo!*/
+	uint32_t SimulinkLogic_LastRun = msCounter;   /* inside main, just before while(1) */
+	
 	while (1)
 	{
 		USARTx_Write_Str(USART2, "\r\n--- Wapas aaya hu bhai ---\r\n");
@@ -126,7 +127,7 @@ int main(void)
 			Motor_SetDir(MOTOR1, MOTOR_REV);
 			Motor_SetDir(MOTOR2, MOTOR_REV);
 		}
-		if((msCounter - SimulinkLogic_LastRun) > MODEL_TS_ms) 
+		if((msCounter - SimulinkLogic_LastRun) >= MODEL_TS_ms) 
 		{	
 			PeriodicCaller();
 			SimulinkLogic_LastRun = msCounter;
