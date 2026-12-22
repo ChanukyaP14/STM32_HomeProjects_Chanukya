@@ -88,7 +88,7 @@ int main(void)
 		SpeedLastRead  = now;
 		/* 2. Read Motor 1 */
 		uint8_t directionA = Get_Motor_Direction(MOTOR1);
-		int32_t speed_rpmA = Get_MotorSpeed_RPM(MOTOR1, msCounter - SimulinkLogic_LastRundt_ms, motor_ppr) / GEAR_RATIO;
+		int32_t speed_rpmA = Get_MotorSpeed_RPM(MOTOR1, dt_ms, motor_ppr) / GEAR_RATIO;
 		float rpmA_f = Get_MotorSpeed_RPM_F(MOTOR1, dt_ms, motor_ppr) / GEAR_RATIO; /* GEAR_RATIO as 150.0f */
 		float speedA_f = rpmA_f * 2.0f * PI_F * WHEEL_RADIUS_F / 60.0f;						  /* mm/s */
 		int32_t speedA_int = (int32_t)(((int64_t)speed_rpmA * 2LL * PI * WHEEL_RADIUS) / 600000LL);
