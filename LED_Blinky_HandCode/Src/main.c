@@ -95,36 +95,27 @@ int main(void)
 		/* 4. Format Output Buffers */
 		if (directionA == 0)
 		{
-			snprintf(usart_buf2, sizeof(usart_buf2), "DirectionA: Reverse, SpeedA_f %.2f m/s\r\n", speedA_f);
+			snprintf(usart_buf2, sizeof(usart_buf2), "DirectionA: Reverse, SpeedA_f %.3f m/s\r\n", speedA_f);
 		}
 		else
 		{
-			snprintf(usart_buf2, sizeof(usart_buf2), "DirectionA: Forward, SpeedA_f %.2f m/s\r\n", speedA_f);
+			snprintf(usart_buf2, sizeof(usart_buf2), "DirectionA: Forward, SpeedA_f %.3f m/s\r\n", speedA_f);
 		}
 
 		if (directionB == 0)
 		{
-			snprintf(usart_buf3, sizeof(usart_buf3), "DirectionB: Forward, SpeedB_f %.2f m/s\r\n", speedB_f);
+			snprintf(usart_buf3, sizeof(usart_buf3), "DirectionB: Forward, SpeedB_f %.3f m/s\r\n", speedB_f);
 		}
 		else
 		{
-			snprintf(usart_buf3, sizeof(usart_buf3), "DirectionB: Reverse, SpeedB_f %.2f m/s\r\n",speedB_f);
+			snprintf(usart_buf3, sizeof(usart_buf3), "DirectionB: Reverse, SpeedB_f %.3f m/s\r\n",speedB_f);
 		}
 
 		/* 5. Transmit via USART */
 		USARTx_Write_Str(USART2, usart_buf2);
 		USARTx_Write_Str(USART2, usart_buf3);
 		Delay_msec(50);
-		if ((msCounter / 3000) % 2)
-		{
-			Motor_SetDir(MOTOR1, MOTOR_FWD);
-			Motor_SetDir(MOTOR2, MOTOR_FWD);
-		}
-		else
-		{
-			Motor_SetDir(MOTOR1, MOTOR_REV);
-			Motor_SetDir(MOTOR2, MOTOR_REV);
-		}
+		
 		if((msCounter - SimulinkLogic_LastRun) >= MODEL_TS_ms) 
 		{	
 			SimulinkLogic_Robot_U.Enc_M1 = speedA_f;
