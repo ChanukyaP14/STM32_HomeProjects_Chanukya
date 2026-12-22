@@ -10,6 +10,7 @@
 #define PI 31416
 #define WHEEL_RADIUS 17
 #define G_ACC 16384
+#define ACCEL_MS2_PER_LSB  (9.80665f / 16384.0f)   /* ±2 g range: 16384 counts = 1 g */
 
 #define PI_F 3.14159265f
 #define WHEEL_RADIUS_F 17.0f
@@ -131,9 +132,9 @@ int main(void)
 		{	
 			SimulinkLogic_Robot_U.Enc_M1 = speedA_f;
 			SimulinkLogic_Robot_U.Enc_M2 = speedB_f;
-			SimulinkLogic_Robot_U.In_Accel_X = accel_data.x;
-			SimulinkLogic_Robot_U.In_Accel_Y = accel_data.y;
-			SimulinkLogic_Robot_U.In_Accel_Z = accel_data.z;
+			SimulinkLogic_Robot_U.In_Accel_X = accel_data.x * ACCEL_MS2_PER_LSB;
+			SimulinkLogic_Robot_U.In_Accel_Y = accel_data.y * ACCEL_MS2_PER_LSB;
+			SimulinkLogic_Robot_U.In_Accel_Z = accel_data.z * ACCEL_MS2_PER_LSB;
 			PeriodicCaller();
 			SimulinkLogic_LastRun = msCounter;
 		}
