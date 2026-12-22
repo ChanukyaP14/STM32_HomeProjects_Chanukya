@@ -36,39 +36,6 @@ int main(void)
 	GPIO_Init();				 // Initialise GPIOs
 	Comm_Init(); // Initialise comms
 
-	/*
-	// /* ---- TEMP: motor ramp test, remove after ---- */
-	// Motor_SetDir(MOTOR1, MOTOR_FWD);
-	// Motor_SetDir(MOTOR2, MOTOR_FWD);
-
-	// for (uint8_t cycle = 0; cycle < 5; cycle++)
-	// {
-	// 	/* Accelerate: 0.0 -> 1.0 */
-	// 	for (uint8_t i = 0; i <= 50; i++)
-	// 	{
-	// 		float cmd = (float)i / 50.0f;
-	// 		Motor_SetCommand(MOTOR1, cmd);
-	// 		Motor_SetCommand(MOTOR2, cmd);
-	// 		Delay_msec(40);
-	// 	}
-	// 	/* Decelerate: 1.0 -> 0.0 */
-	// 	for (uint8_t i = 50; i > 0; i--)
-	// 	{
-	// 		float cmd = (float)(i - 1) / 50.0f;
-	// 		Motor_SetCommand(MOTOR1, cmd);
-	// 		Motor_SetCommand(MOTOR2, cmd);
-	// 		Delay_msec(40);
-	// 	}
-	// }
-
-	// /* Trial at 0.2f for 5 s, then stop */
-	// Motor_SetCommand(MOTOR1, 0.2f);
-	// Motor_SetCommand(MOTOR2, 0.2f);
-	// Delay_msec(5000);
-	// Motor_SetCommand(MOTOR1, 0.0f);
-	// Motor_SetCommand(MOTOR2, 0.0f);
-	// /* ---- END TEMP ---- */
-
 	USARTx_Write_Str(USART2, "\r\n--- Shuru ho gya haiii ---\r\n");
 	Enable_I2C1();
 

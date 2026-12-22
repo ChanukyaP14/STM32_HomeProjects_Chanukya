@@ -219,7 +219,7 @@ void PeriodicCaller(void)               /* Explicit Task: PeriodicCaller */
    */
   SimulinkLogic_Robot_DW.DiscreteTimeIntegrator1_DSTATE += (cosf(Theta) *
     SimulinkLogic_Robot_U.In_Accel_Z - SimulinkLogic_Robot_U.In_Accel_Y * sinf
-    *(Theta)) * MODEL_TS_F; 
+  (Theta)) * MODEL_TS_F;
 
   /* Update for DiscreteIntegrator: '<S13>/Integrator' incorporates:
    *  Fcn: '<S7>/Avoid Divide by Zero'

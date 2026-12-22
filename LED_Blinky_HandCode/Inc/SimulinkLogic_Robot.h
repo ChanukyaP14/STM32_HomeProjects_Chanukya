@@ -34,6 +34,8 @@
 #endif
 
 #define MODEL_TS_ms 100
+#define MODEL_TS_F  ((float)MODEL_TS_ms / 1000.0f)
+#define MODEL_TS_D  ((double)MODEL_TS_ms / 1000.0)
 
 /* Block signals (default storage) */
 typedef struct {
