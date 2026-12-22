@@ -59,7 +59,7 @@ int main(void)
 	}
 	/* Loop function - Do whatever you want yo!*/
 	uint32_t SimulinkLogic_LastRun = msCounter;   /* inside main, just before while(1) */
-	
+
 	while (1)
 	{
 		USARTx_Write_Str(USART2, "\r\n--- Wapas aaya hu bhai ---\r\n");
@@ -129,6 +129,11 @@ int main(void)
 		}
 		if((msCounter - SimulinkLogic_LastRun) >= MODEL_TS_ms) 
 		{	
+			SimulinkLogic_Robot_U.Enc_M1 = speedA_f;
+			SimulinkLogic_Robot_U.Enc_M2 = speedB_f;
+			SimulinkLogic_Robot_U.In_Accel_X = accel_data.x;
+			SimulinkLogic_Robot_U.In_Accel_Y = accel_data.y;
+			SimulinkLogic_Robot_U.In_Accel_Z = accel_data.z;
 			PeriodicCaller();
 			SimulinkLogic_LastRun = msCounter;
 		}
