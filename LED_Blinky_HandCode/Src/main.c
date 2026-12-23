@@ -62,6 +62,8 @@ int main(void)
 	uint32_t SimulinkLogic_LastRun = msCounter;   /* inside main, just before while(1) */
 	/* before while(1), next to SimulinkLogic_LastRun */
 	uint32_t SpeedLastRead = msCounter;
+	float Req_M1_Loc = 0.0f;
+	float Req_M2_Loc = 0.0f;
 	Motor_SetDir(MOTOR1, MOTOR_FWD);
 	Motor_SetDir(MOTOR2, MOTOR_FWD);
 	while (1)
@@ -116,7 +118,8 @@ int main(void)
 		USARTx_Write_Str(USART2, usart_buf2);
 		USARTx_Write_Str(USART2, usart_buf3);
 		Delay_msec(50);
-
+		Motor_SetCommand(MOTOR1, 0.4f);
+		Motor_SetCommand(MOTOR2, 0.4f);
 		if((msCounter - SimulinkLogic_LastRun) >= MODEL_TS_ms) 
 		{	
 			SimulinkLogic_Robot_U.Enc_M1 = speedA_f;
@@ -125,8 +128,11 @@ int main(void)
 			SimulinkLogic_Robot_U.In_Accel_Y = accel_data.y * ACCEL_MS2_PER_LSB;
 			SimulinkLogic_Robot_U.In_Accel_Z = accel_data.z * ACCEL_MS2_PER_LSB;
 			PeriodicCaller();
+			Req_M1_Loc = SimulinkLogic_Robot_Y.Req_M1;
+			Req_M2_Loc = SimulinkLogic_Robot_Y.Req_M2;
 			SimulinkLogic_LastRun = msCounter;
 		}
+		USARTx_Write_Str(USART2, "Req M1 = %.3f, Req M2 = %.3f \r\n", Req_M1_Loc, Req_M2_Loc);
 		// snprintf(usart_buf4, sizeof(usart_buf4), "Motor1:	%d, \r\n Motor2:	%d", SimulinkLogic_Robot_Y.Req_M1,SimulinkLogic_Robot_Y.Req_M2);
 		USARTx_Write_Str(USART2, "Cycle Complete!\r\n\n\n");
 	}
