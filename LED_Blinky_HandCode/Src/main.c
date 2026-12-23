@@ -132,7 +132,8 @@ int main(void)
 			Req_M2_Loc = SimulinkLogic_Robot_Y.Req_M2;
 			SimulinkLogic_LastRun = msCounter;
 		}
-		USARTx_Write_Str(USART2, "Req M1 = %.3f, Req M2 = %.3f \r\n", Req_M1_Loc, Req_M2_Loc);
+		snprintf(usart_buf4, sizeof(usart_buf4), "Req M1 = %.3f, Req M2 = %.3f \r\n", Req_M1_Loc, Req_M2_Loc);
+		USARTx_Write_Str(USART2, usart_buf4);
 		// snprintf(usart_buf4, sizeof(usart_buf4), "Motor1:	%d, \r\n Motor2:	%d", SimulinkLogic_Robot_Y.Req_M1,SimulinkLogic_Robot_Y.Req_M2);
 		USARTx_Write_Str(USART2, "Cycle Complete!\r\n\n\n");
 	}
