@@ -90,11 +90,11 @@ int main(void)
 		snprintf(usart_buf1, sizeof(usart_buf1), "BIAS_X: %.3f | BIAS_Y: %.3f | BIAS_Z: %.3f\r\n", bias_x, bias_y, bias_z);
 		USARTx_Write_Str(USART2, usart_buf1);
 		// Format data into string buffer and stream via USART2
-		snprintf(usart_buf1, sizeof(usart_buf1), "ACCEL -> X: %d | Y: %d | Z: %d\r\n", accel_data.x, accel_data.y, accel_data.z);
-		USARTx_Write_Str(USART2, usart_buf1);
 	}
+
 	while (1)
 	{
+		if (who_am_i == 0x68) MPU6050_Read_Accel(&accel_data);
 		USARTx_Write_Str(USART2, "\r\n--- Wapas aaya hu bhai ---\r\n");
 		Cnt++;
 
