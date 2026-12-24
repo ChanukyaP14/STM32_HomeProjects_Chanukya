@@ -117,9 +117,9 @@ int main(void)
 		{	
 			SimulinkLogic_Robot_U.Enc_M1 = speedA_f;
 			SimulinkLogic_Robot_U.Enc_M2 = speedB_f;
-			SimulinkLogic_Robot_U.In_Accel_X = accel_data.x * ACCEL_MS2_PER_LSB;
-			SimulinkLogic_Robot_U.In_Accel_Y = accel_data.y * ACCEL_MS2_PER_LSB;
-			SimulinkLogic_Robot_U.In_Accel_Z = accel_data.z * ACCEL_MS2_PER_LSB;
+			SimulinkLogic_Robot_U.In_Accel_X = (accel_data.x - ACCEL_BIAS_X)* ACCEL_MS2_PER_LSB;
+			SimulinkLogic_Robot_U.In_Accel_Y = (accel_data.y - ACCEL_BIAS_Y)* ACCEL_MS2_PER_LSB;
+			SimulinkLogic_Robot_U.In_Accel_Z = (accel_data.z - ACCEL_BIAS_Z)* ACCEL_MS2_PER_LSB;
 			PeriodicCaller();
 			Req_M1_Loc = SimulinkLogic_Robot_Y.Req_M1;
 			Req_M2_Loc = SimulinkLogic_Robot_Y.Req_M2;
