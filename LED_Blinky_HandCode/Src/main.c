@@ -30,7 +30,7 @@ int main(void)
 	char usart_buf1[64];
 	char usart_buf2[128];
 	char usart_buf3[128];
-	char usart_buf4[64];
+	char usart_buf4[200];
 	/* Initialise everything and get things ready bruvvv*/
 	RCC_Init();					 // Initialie clock and configure system clock
 	OneMs_Interrupt_Init(TICKS); // 1 ms interrupt
