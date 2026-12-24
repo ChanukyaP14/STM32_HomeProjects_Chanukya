@@ -38,6 +38,9 @@ typedef struct
 #define UART5                   ((USART_REG*)UART5_BASE)
 #define USART6                  ((USART_REG*)USART6_BASE)
 
+#define ACCEL_BIAS_X 557
+#define ACCEL_BIAS_Y 2498
+#define ACCEL_BIAS_Z 16886
 
 void Comm_Init(void);
 void Enable_USART2(bool BaudRate, bool Parity, uint8_t StopBits);

@@ -36,7 +36,7 @@ const real32_T Kp = 1.0F;                /* Referenced by:
                                            */
 const real32_T LowPass_Gain = 1.0F;     /* Referenced by: '<S6>/K' */
 const real32_T LowPass_TimeConst = 1.0F;/* Referenced by: '<S7>/Time constant' */
-#define THETA_DEG  30.0F
+#define THETA_DEG  8.4F
 #define PI_F       3.14159265F
 
 const real32_T Theta = THETA_DEG * (PI_F / 180.0F);   /* = 0.5236 rad */           /* Referenced by: '<S1>/Constant' */
@@ -215,8 +215,8 @@ void PeriodicCaller(void)               /* Explicit Task: PeriodicCaller */
    *  Trigonometry: '<S1>/Cos'
    *  Trigonometry: '<S1>/Cos1'
    */
-  SimulinkLogic_Robot_DW.DiscreteTimeIntegrator1_DSTATE += (cosf(Theta) *
-    SimulinkLogic_Robot_U.In_Accel_Z - SimulinkLogic_Robot_U.In_Accel_Y * sinf
+  SimulinkLogic_Robot_DW.DiscreteTimeIntegrator1_DSTATE += (- sinf(Theta) *
+    SimulinkLogic_Robot_U.In_Accel_Z + SimulinkLogic_Robot_U.In_Accel_Y * cosf
   (Theta)) * MODEL_TS_F;
 
   /* Update for DiscreteIntegrator: '<S13>/Integrator' incorporates:
