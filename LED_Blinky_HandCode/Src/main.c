@@ -64,6 +64,11 @@ int main(void)
 	uint32_t SpeedLastRead = msCounter;
 	float Req_M1_Loc = 0.0f;
 	float Req_M2_Loc = 0.0f;
+	
+	float bias_x = 0;
+	float bias_y = 0;
+	float bias_z = 0;
+
 	Motor_SetDir(MOTOR1, MOTOR_FWD);
 	Motor_SetDir(MOTOR2, MOTOR_FWD);
 	while (1)
@@ -74,6 +79,20 @@ int main(void)
 		// 1. Read MPU6050 Accel Values
 		if (who_am_i == 0x68)
 		{
+			for (int i = 0; i < 500; i++)
+			{
+				MPU6050_Read_Accel(&accel_data);
+				snprintf(usart_buf1, sizeof(usart_buf1), "ACCEL -> X: %d | Y: %d | Z: %d\r\n", accel_data.x, accel_data.y, accel_data.z);
+				bias_x += accel_data.x;
+				bias_y += accel_data.y;
+				bias_z += accel_data.z;
+				Delay_msec(20);
+			}
+			bias_x = bias_x/500;
+			bias_y = bias_y/500;
+			bias_z = bias_z/500;
+			snprintf(usart_buf1, sizeof(usart_buf1), "BIAS_X: %.3f | BIAS_Y: %.3f | BIAS_Z: %.3f\r\n", bias_x, bias_y, bias_z);
+
 			MPU6050_Read_Accel(&accel_data);
 
 			// Format data into string buffer and stream via USART2
@@ -118,8 +137,6 @@ int main(void)
 		USARTx_Write_Str(USART2, usart_buf2);
 		USARTx_Write_Str(USART2, usart_buf3);
 		Delay_msec(50);
-		Motor_SetCommand(MOTOR1, 0.4f);
-		Motor_SetCommand(MOTOR2, 0.4f);
 		if((msCounter - SimulinkLogic_LastRun) >= MODEL_TS_ms) 
 		{	
 			SimulinkLogic_Robot_U.Enc_M1 = speedA_f;
