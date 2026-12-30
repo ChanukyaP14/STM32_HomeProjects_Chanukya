@@ -154,6 +154,8 @@ int main(void)
 			Req_M1_Loc = SimulinkLogic_Robot_Y.Req_M1;
 			Req_M2_Loc = SimulinkLogic_Robot_Y.Req_M2;
 			SimulinkLogic_LastRun = msCounter;
+			Motor_SetCommand(MOTOR1, 0.4f*Req_M1_Loc);
+			Motor_SetCommand(MOTOR2, 0.4f*Req_M2_Loc);
 		}
 		snprintf(usart_buf1, sizeof(usart_buf1), "Accel_X = %.3f, Accel_Y = %.3f, Accel_Z = %.3f \r\n", SimulinkLogic_Robot_U.In_Accel_X, SimulinkLogic_Robot_U.In_Accel_Y, SimulinkLogic_Robot_U.In_Accel_Z);
 		USARTx_Write_Str(USART2, usart_buf1);

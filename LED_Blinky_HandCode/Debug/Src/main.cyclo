@@ -1,2 +1,4 @@
-../Src/main.c:19:6:SystemInit	1
-../Src/main.c:27:5:main	6
+../Src/main.c:21:6:SystemInit	1
+../Src/main.c:29:7:MovingAvg_Speed	3
+../Src/main.c:39:6:logSpeedArr	2
+../Src/main.c:49:5:main	8
