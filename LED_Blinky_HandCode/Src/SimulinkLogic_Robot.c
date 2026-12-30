@@ -299,6 +299,8 @@ void SimulinkLogic_Robot_initialize(void)
 
   /* InitializeConditions for DiscreteIntegrator: '<S13>/Integrator' */
   SimulinkLogic_Robot_DW.Integrator_IC_LOADING = 1U;
+  SimulinkLogic_Robot_DW.DiscreteTimeIntegrator2_DSTATE = 1U; // Trying to add init values to req calculation so that robot can assume to be at 100% at start
+  SimulinkLogic_Robot_DW.DiscreteTimeIntegrator3_DSTATE = 1U; // Trying to add init values to req calculation so that robot can assume to be at 100% at start
 
   /* End of SystemInitialize for RootInportFunctionCallGenerator generated from: '<Root>/PeriodicCaller' */
 }

@@ -14,7 +14,7 @@
 #define MOTOR_PPR 11		 /* 11 PPR encoder */
 #define PI_F 3.14159265f
 #define WHEEL_RADIUS_F 17.0f
-
+#define REST_SPD_THD 0.02f
 // Dummy boot entry point the startup script is searching for
 void SystemInit(void)
 {
@@ -22,7 +22,27 @@ void SystemInit(void)
 	__asm volatile("dsb");
 	__asm volatile("isb");
 }
+float Speed1_Arr [100] = zeros(0);
+float Speed2_Arr [100] = zeros(0);
+float MovingAvg_Speed (float* Speed_Arr, size_t size)
+{
+	float res = 0;
+	for(int i=0; i<size; i++)
+	{
+		res += Speed_Arr[i];
+	}
+	if (size) return res/size;
+	else return 0;
+}
+void logSpeedArr (float* Speed_Arr, size_t size, float Speed)
+{
+	for(int i=size-1; i>0; i--)
+	{
+		Speed_Arr[i] = Speed_Arr[i-1];
+	}
+	Speed_Arr[0] = Speed;
 
+}
 uint8_t Cnt = 0;
 int main(void)
 {
@@ -116,10 +136,18 @@ int main(void)
 		if((msCounter - SimulinkLogic_LastRun) >= MODEL_TS_ms) 
 		{	
 			SimulinkLogic_Robot_U.Enc_M1 = speedA_f;
+			logSpeedArr(Speed1_Arr, 100, speedA_f);
 			SimulinkLogic_Robot_U.Enc_M2 = speedB_f;
+			logSpeedArr(Speed2_Arr, 100, speedB_f);
 			SimulinkLogic_Robot_U.In_Accel_X = (accel_data.x - ACCEL_BIAS_X)* ACCEL_MS2_PER_LSB;
 			SimulinkLogic_Robot_U.In_Accel_Y = (accel_data.y - ACCEL_BIAS_Y)* ACCEL_MS2_PER_LSB;
 			SimulinkLogic_Robot_U.In_Accel_Z = (accel_data.z - ACCEL_BIAS_Z)* ACCEL_MS2_PER_LSB;
+			if((MovingAvg_Speed(Speed1_Arr,100) < REST_SPD_THD) &&  (MovingAvg_Speed(Speed2_Arr,100) < REST_SPD_THD))
+			{
+				SimulinkLogic_Robot_DW.DiscreteTimeIntegrator1_DSTATE = 0U;
+				SimulinkLogic_Robot_DW.DiscreteTimeIntegrator2_DSTATE = 1U;
+				SimulinkLogic_Robot_DW.DiscreteTimeIntegrator3_DSTATE = 1U;
+			}
 			PeriodicCaller();
 			Req_M1_Loc = SimulinkLogic_Robot_Y.Req_M1;
 			Req_M2_Loc = SimulinkLogic_Robot_Y.Req_M2;
