@@ -85,19 +85,18 @@ float Get_MotorSpeed_RPM_F(uint8_t Motor, float sample_time_ms, uint16_t encoder
     int32_t current_count = 0;
     int32_t delta_ticks = 0;
 
-    if (Motor == 0) /* MOTOR1 -> TIM2 (32-bit Timer) */
+        if (Motor == 0) /* MOTOR1 -> TIM2 (32-bit Timer) */
     {
-        current_count = (int32_t)TIM2->CNT;
-        delta_ticks = current_count - prev_count_m1;
-        prev_count_m1 = current_count;
+        uint32_t cnt32 = TIM2->CNT;                                        // read the 32-bit counter
+        delta_ticks = (int32_t)(cnt32 - (uint32_t)prev_count_m1);          // unsigned subtract wraps correctly, then view as signed
+        prev_count_m1 = (int32_t)cnt32;                                    // remember this reading
     }
     else /* MOTOR2 -> TIM3 (16-bit Timer) */
     {
-        int16_t count16 = (int16_t)TIM3->CNT;
-        int16_t prev16  = (int16_t)prev_count_m2;
-
-        delta_ticks = (int32_t)(count16 - prev16);
-        prev_count_m2 = (int32_t)count16;
+        uint16_t cnt16  = (uint16_t)TIM3->CNT;                             // read the 16-bit counter
+        uint16_t prev16 = (uint16_t)prev_count_m2;                         // previous reading
+        delta_ticks = (int32_t)(int16_t)(uint16_t)(cnt16 - prev16);        // truncate to 16 bits first, then sign it: a wrap becomes a small +/- number
+        prev_count_m2 = (int32_t)cnt16;                                    // remember this reading
     }
 
     if (delta_ticks < 0) {

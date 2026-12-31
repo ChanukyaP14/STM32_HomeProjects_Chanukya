@@ -17,6 +17,9 @@
 #define REST_SPD_THD 0.02f
 #define SPD_ARR_SIZE 10
 #define MOTOR_SPD_BIAS 0.1
+#define MAX_SPEED_MPS 1.0f                                 // robot can't physically do this; anything above is a glitch
+float SpeedA_Last = 0.0f;                                  // last good speed A
+float SpeedB_Last = 0.0f;                                  // last good speed B
 
 // Dummy boot entry point the startup script is searching for
 void SystemInit(void)
@@ -109,6 +112,8 @@ int main(void)
 		uint8_t directionB = Get_Motor_Direction(MOTOR2);
 		float speedB_f = Get_MotorSpeed_RPM_F(MOTOR2, dt_ms, MOTOR_PPR)* 2.0f * PI_F * WHEEL_RADIUS_F / (60.0f * GEAR_RATIO * 1000);
 		
+		if (speedA_f > MAX_SPEED_MPS) speedA_f = SpeedA_Last; else SpeedA_Last = speedA_f;   // drop glitch, keep last good
+		if (speedB_f > MAX_SPEED_MPS) speedB_f = SpeedB_Last; else SpeedB_Last = speedB_f;   // drop glitch, keep last good
 		/* 4. Format Output Buffers */
 		if (directionA == 0)
 		{
@@ -152,6 +157,9 @@ int main(void)
 		/* 3. Read Motor 2 */
 		uint8_t directionB = Get_Motor_Direction(MOTOR2);
 		float speedB_f = Get_MotorSpeed_RPM_F(MOTOR2, dt_ms, MOTOR_PPR)* 2.0f * PI_F * WHEEL_RADIUS_F / (60.0f * GEAR_RATIO * 1000);
+
+		if (speedA_f > MAX_SPEED_MPS) speedA_f = SpeedA_Last; else SpeedA_Last = speedA_f;   // drop glitch, keep last good
+		if (speedB_f > MAX_SPEED_MPS) speedB_f = SpeedB_Last; else SpeedB_Last = speedB_f;   // drop glitch, keep last good
 
 		/* 4. Format Output Buffers */
 		if (directionA == 0)
