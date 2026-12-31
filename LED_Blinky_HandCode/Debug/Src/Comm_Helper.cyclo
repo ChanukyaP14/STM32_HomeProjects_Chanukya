@@ -10,3 +10,4 @@
 ../Src/Comm_Helper.c:95:6:MPU6050_Write_Reg	1
 ../Src/Comm_Helper.c:105:9:MPU6050_Read_Reg	1
 ../Src/Comm_Helper.c:125:6:MPU6050_Read_Accel	1
+../Src/Comm_Helper.c:153:6:MPU6050_DLPF_Enbl	7

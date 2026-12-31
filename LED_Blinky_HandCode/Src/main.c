@@ -95,7 +95,43 @@ int main(void)
 
 	Motor_SetDir(MOTOR1, MOTOR_FWD);
 	Motor_SetDir(MOTOR2, MOTOR_FWD);
+	while(1)
+	{
+		uint32_t now   = msCounter;
+		uint32_t dt_ms = now - SpeedLastRead;
+		SpeedLastRead  = now;
+		Motor_SetCommand(MOTOR1, 0.4f);
+		Motor_SetCommand(MOTOR2, 0.4f);
+		uint8_t directionA = Get_Motor_Direction(MOTOR1);
+		float speedA_f = Get_MotorSpeed_RPM_F(MOTOR1, dt_ms, MOTOR_PPR)* 2.0f * PI_F * WHEEL_RADIUS_F / (60.0f * GEAR_RATIO * 1000); /* GEAR_RATIO as 150.0f */					  /* mm/s */
 
+		/* 3. Read Motor 2 */
+		uint8_t directionB = Get_Motor_Direction(MOTOR2);
+		float speedB_f = Get_MotorSpeed_RPM_F(MOTOR2, dt_ms, MOTOR_PPR)* 2.0f * PI_F * WHEEL_RADIUS_F / (60.0f * GEAR_RATIO * 1000);
+		
+		/* 4. Format Output Buffers */
+		if (directionA == 0)
+		{
+			snprintf(usart_buf2, sizeof(usart_buf2), "DirectionA: Reverse, SpeedA_f %.3f m/s\r\n", speedA_f);
+		}
+		else
+		{
+			snprintf(usart_buf2, sizeof(usart_buf2), "DirectionA: Forward, SpeedA_f %.3f m/s\r\n", speedA_f);
+		}
+
+		if (directionB == 0)
+		{
+			snprintf(usart_buf3, sizeof(usart_buf3), "DirectionB: Forward, SpeedB_f %.3f m/s\r\n", speedB_f);
+		}
+		else
+		{
+			snprintf(usart_buf3, sizeof(usart_buf3), "DirectionB: Reverse, SpeedB_f %.3f m/s\r\n",speedB_f);
+		}
+				/* 5. Transmit via USART */
+		USARTx_Write_Str(USART2, usart_buf2);
+		USARTx_Write_Str(USART2, usart_buf3);
+		Delay_msec(100);
+	}
 
 	while (1)
 	{
@@ -162,7 +198,7 @@ int main(void)
 			SimulinkLogic_LastRun = msCounter;
 			Motor_SetCommand(MOTOR1, 0.4f*Req_M1_Loc);
 			Motor_SetCommand(MOTOR2, 0.4f*Req_M2_Loc);
-		}
+		}     
 		snprintf(usart_buf1, sizeof(usart_buf1), "Accel_X = %.3f, Accel_Y = %.3f, Accel_Z = %.3f \r\n", SimulinkLogic_Robot_U.In_Accel_X, SimulinkLogic_Robot_U.In_Accel_Y, SimulinkLogic_Robot_U.In_Accel_Z);
 		USARTx_Write_Str(USART2, usart_buf1);
 		snprintf(usart_buf4, sizeof(usart_buf4), "Req M1 = %.3f, Req M2 = %.3f , Integrator1_DSTATE = %.3f, Integrator2_DSTATE = %.3f, Integrator3_DSTATE = %.3f, Integrator_DSTATE = %.3f \r\n", Req_M1_Loc, Req_M2_Loc, SimulinkLogic_Robot_DW.DiscreteTimeIntegrator1_DSTATE, SimulinkLogic_Robot_DW.DiscreteTimeIntegrator2_DSTATE, SimulinkLogic_Robot_DW.DiscreteTimeIntegrator3_DSTATE, SimulinkLogic_Robot_DW.Integrator_DSTATE);
