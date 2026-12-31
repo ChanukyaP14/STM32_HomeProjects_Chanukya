@@ -152,11 +152,15 @@ void MPU6050_Read_Accel(MPU6050_Accel_t *accel)
 
 void MPU6050_DLPF_Enbl(uint16_t Bw)
 {
-    if (Bw >= 260)              MPU6050_CONFIG |= 0u;
-    else if (184 =< Bw < 260)   MPU6050_CONFIG |= 1u;
-    else if (94 =< Bw < 184)    MPU6050_CONFIG |= 2u;
-    else if (44 =< Bw < 94)     MPU6050_CONFIG |= 3u;
-    else if (21 =< Bw < 44)     MPU6050_CONFIG |= 4u;
-    else if (10 =< Bw < 21)     MPU6050_CONFIG |= 5u;
-    else if (5 =< Bw < 10)      MPU6050_CONFIG |= 6u;
+    uint8_t cfg;                                  // DLPF_CFG value to send to the sensor
+
+    if      (Bw >= 260) cfg = 0;                  // 260 Hz
+    else if (Bw >= 184) cfg = 1;                  // 184 Hz
+    else if (Bw >= 94)  cfg = 2;                  // 94 Hz
+    else if (Bw >= 44)  cfg = 3;                  // 44 Hz
+    else if (Bw >= 21)  cfg = 4;                  // 21 Hz
+    else if (Bw >= 10)  cfg = 5;                  // 10 Hz
+    else                cfg = 6;                  // 5 Hz (also catches anything below 10)
+
+    MPU6050_Write_Reg(MPU6050_ADDR, MPU6050_CONFIG, cfg);  // write over I2C, not into a local register
 }

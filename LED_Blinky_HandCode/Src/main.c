@@ -76,6 +76,9 @@ int main(void)
 	if (who_am_i == 0x68)
 	{
 		MPU6050_DLPF_Enbl(25);
+		uint8_t cfg_rb = MPU6050_Read_Reg(MPU6050_ADDR, MPU6050_CONFIG);                // read CONFIG back from the sensor
+		snprintf(usart_buf1, sizeof(usart_buf1), "MPU CONFIG = %u\r\n", cfg_rb);        // format it
+		USARTx_Write_Str(USART2, usart_buf1);                                           // send it to the terminal
 		USARTx_Write_Str(USART2, "MPU6050 Connected Successfully! ID: 0x68\r\n");
 	}
 	else
