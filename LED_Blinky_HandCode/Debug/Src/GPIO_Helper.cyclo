@@ -4,6 +4,6 @@
 ../Src/GPIO_Helper.c:23:6:Get_Motor_Direction	2
 ../Src/GPIO_Helper.c:35:9:Get_MotorSpeed_RPM	4
 ../Src/GPIO_Helper.c:79:7:Get_MotorSpeed_RPM_F	4
-../Src/GPIO_Helper.c:115:6:Motor_SetDir	5
-../Src/GPIO_Helper.c:129:6:Motor_SetDuty	3
-../Src/GPIO_Helper.c:142:6:Motor_SetCommand	3
+../Src/GPIO_Helper.c:114:6:Motor_SetDir	5
+../Src/GPIO_Helper.c:128:6:Motor_SetDuty	3
+../Src/GPIO_Helper.c:141:6:Motor_SetCommand	3

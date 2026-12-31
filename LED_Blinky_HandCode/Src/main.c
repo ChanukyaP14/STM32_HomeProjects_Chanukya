@@ -98,7 +98,7 @@ int main(void)
 
 	Motor_SetDir(MOTOR1, MOTOR_FWD);
 	Motor_SetDir(MOTOR2, MOTOR_FWD);
-	while(1)
+	while(0) //Test run 
 	{
 		uint32_t now   = msCounter;
 		uint32_t dt_ms = now - SpeedLastRead;
