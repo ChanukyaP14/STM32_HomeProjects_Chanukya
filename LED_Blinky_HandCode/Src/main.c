@@ -16,6 +16,7 @@
 #define WHEEL_RADIUS_F 17.0f
 #define REST_SPD_THD 0.02f
 #define SPD_ARR_SIZE 10
+#define MOTOR_SPD_BIAS 0.1
 
 // Dummy boot entry point the startup script is searching for
 void SystemInit(void)
@@ -74,6 +75,7 @@ int main(void)
 
 	if (who_am_i == 0x68)
 	{
+		MPU6050_DLPF_Enbl(25);
 		USARTx_Write_Str(USART2, "MPU6050 Connected Successfully! ID: 0x68\r\n");
 	}
 	else
@@ -146,6 +148,7 @@ int main(void)
 			SimulinkLogic_Robot_U.In_Accel_Z = (accel_data.z - ACCEL_BIAS_Z)* ACCEL_MS2_PER_LSB;
 			if((MovingAvg_Speed(Speed1_Arr,SPD_ARR_SIZE) < REST_SPD_THD) &&  (MovingAvg_Speed(Speed2_Arr,SPD_ARR_SIZE) < REST_SPD_THD))
 			{
+				SimulinkLogic_Robot_DW.Integrator_DSTATE = 0U;
 				SimulinkLogic_Robot_DW.DiscreteTimeIntegrator1_DSTATE = 0U;
 				SimulinkLogic_Robot_DW.DiscreteTimeIntegrator2_DSTATE = 1U;
 				SimulinkLogic_Robot_DW.DiscreteTimeIntegrator3_DSTATE = 1U;

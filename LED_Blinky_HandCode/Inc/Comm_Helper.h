@@ -20,7 +20,7 @@ void I2C1_Write_Address(uint8_t address, bool is_read);
 void I2C1_Stop(void);
 void I2C1_Start(void);
 void MPU6050_Read_Accel(MPU6050_Accel_t *accel);
-
+void MPU6050_DLPF_Enbl(uint16_t Bw);
 
 
 

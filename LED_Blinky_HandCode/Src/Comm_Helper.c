@@ -149,3 +149,14 @@ void MPU6050_Read_Accel(MPU6050_Accel_t *accel)
     accel->y = (int16_t)((buffer[2] << 8) | buffer[3]);
     accel->z = (int16_t)((buffer[4] << 8) | buffer[5]);
 }
+
+void MPU6050_DLPF_Enbl(uint16_t Bw)
+{
+    if (Bw >= 260)              MPU6050_CONFIG |= 0u;
+    else if (184 =< Bw < 260)   MPU6050_CONFIG |= 1u;
+    else if (94 =< Bw < 184)    MPU6050_CONFIG |= 2u;
+    else if (44 =< Bw < 94)     MPU6050_CONFIG |= 3u;
+    else if (21 =< Bw < 44)     MPU6050_CONFIG |= 4u;
+    else if (10 =< Bw < 21)     MPU6050_CONFIG |= 5u;
+    else if (5 =< Bw < 10)      MPU6050_CONFIG |= 6u;
+}
